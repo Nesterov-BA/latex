@@ -1,0 +1,305 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+
+\definecolor{schoolblue}{HTML}{17365D}
+\definecolor{boxblue}{HTML}{EAF2F8}
+\definecolor{boxred}{HTML}{FDECEC}
+\definecolor{accentblue}{HTML}{2F75B5}
+
+\usetheme{default}
+\usecolortheme{default}
+\setbeamercolor{structure}{fg=schoolblue}
+\setbeamercolor{frametitle}{fg=white,bg=schoolblue}
+\setbeamercolor{title}{fg=schoolblue}
+\setbeamercolor{block title}{fg=white,bg=schoolblue}
+\setbeamercolor{block body}{fg=black,bg=boxblue}
+\setbeamercolor{block title alerted}{fg=white,bg=red!75!black}
+\setbeamercolor{block body alerted}{fg=black,bg=boxred}
+\setbeamercolor{itemize item}{fg=accentblue}
+\setbeamercolor{enumerate item}{fg=accentblue}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.78\paperwidth,ht=2.5ex,dp=1ex,leftskip=1em]{author
+      in head/foot}%
+      Ivanov Lectures 3--4: Seminar Problems
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.5ex,dp=1ex,rightskip=1em
+      plus1fil]{date in head/foot}%
+      \insertframenumber/\inserttotalframenumber
+  \end{beamercolorbox}}%
+}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{enumerate item}{(\alph{enumi})}
+\setbeamertemplate{enumerate subitem}{(\alph{enumii})}
+
+\newcommand{\diam}{\mathop{\mathrm{diam}}}
+\newcommand{\distortion}{\mathop{\mathrm{dist}}}
+\newcommand{\dens}{\mathop{\mathrm{dens}}}
+\newcommand{\GH}{d_{\mathrm{GH}}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+
+\title{Seminar Problems for Lectures 3--4}
+\subtitle{Compact metric spaces in the Gromov--Hausdorff topology}
+\author{Alexander O. Ivanov's minicourse}
+\institute{School on Metric Geometry and GH Distance\\Peking University}
+\date{20 October 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Lecture 3}
+  \centering
+  \vfill
+  {\LARGE\color{schoolblue}\bfseries Compactness and Covering Data}
+  \vfill
+\end{frame}
+
+\begin{frame}[shrink]{Task 3.1 (Sheet 1): Covering Numbers}
+  \begin{block}{Problem 1}
+    Compute $N_\eps(X)$ for
+    \begin{enumerate}
+      \item $X=[0,1]$;
+      \item the $n$-point simplex $\Delta_n$;
+      \item the Euclidean unit circle.
+    \end{enumerate}
+    State carefully what happens at the critical radii.
+  \end{block}
+\end{frame}
+
+\begin{frame}[shrink]{Task 3.1: Solution}
+  \begin{block}{Solution}
+    For closed $\eps$-balls,
+    \[
+      N_\eps([0,1])
+      =\max\left\{1,\left\lceil\frac1{2\eps}\right\rceil\right\},
+    \]
+    with critical radii $\eps=\frac1{2m}$.
+    For the $n$-point simplex,
+    \[
+      N_\eps(\Delta_n)=
+      \begin{cases}
+        n, & 0<\eps<1,\\
+        1, & \eps\ge1,
+      \end{cases}
+    \]
+    with critical radius $\eps=1$.
+    For the Euclidean unit circle,
+    \[
+      N_\eps(S^1)
+      =\min\left\{m\ge1:
+      2\sin\frac{\pi}{2m}\le\eps\right\}.
+    \]
+    The critical radii are
+    $\eps_m=2\sin\frac{\pi}{2m}$; at
+    $\eps=\eps_m$ one has $N_\eps(S^1)=m$.
+  \end{block}
+\end{frame}
+
+\begin{frame}[shrink]{Task 3.2 (Sheet 2): Scaling Rules}
+  \begin{block}{Problem 2}
+    Prove the scaling rules
+    \[
+      \dens(\lambda X)=\dens(X),
+      \qquad
+      N_\eps(\lambda X)=N_{\eps/\lambda}(X).
+    \]
+    Apply them to $\lambda\Delta_n$ and the circle of radius $\lambda$, and
+    compute
+    \[
+      \lim_{\eps\to0+}\eps N_\eps(\lambda S^1).
+    \]
+  \end{block}
+\end{frame}
+
+\begin{frame}[shrink]{Task 3.2: Solution}
+  \begin{block}{Solution}
+    Scaling $x\mapsto\lambda x$ preserves dense subsets and carries
+    an $\eps$-net to a $\lambda\eps$-net. Hence, for $\lambda>0$,
+    \[
+      \dens(\lambda X)=\dens(X),
+      \qquad
+      N_\eps(\lambda X)=N_{\eps/\lambda}(X).
+    \]
+    Thus
+    \[
+      N_\eps(\lambda\Delta_n)=
+      \begin{cases}
+        n, & 0<\eps<\lambda,\\
+        1, & \eps\ge\lambda,
+      \end{cases}
+      \qquad
+      \dens(\lambda\Delta_n)=n.
+    \]
+    For the circle,
+    \[
+      N_\eps(\lambda S^1)
+      =\min\left\{m\ge1:
+      2\lambda\sin\frac{\pi}{2m}\le\eps\right\}
+      \sim \frac{\pi\lambda}{\eps}.
+    \]
+    Therefore
+    \[
+      \lim_{\eps\to0+}\eps N_\eps(\lambda S^1)=\pi\lambda.
+    \]
+  \end{block}
+\end{frame}
+
+\begin{frame}[shrink]{Task 3.3 (Sheet 3): Precompact Families}
+  \begin{block}{Problem 3}
+    Decide which families are precompact in $\cM$. For every negative
+    answer, identify the failed condition of Gromov's criterion.
+    \begin{enumerate}
+      \item all nonempty compact subsets of $[0,1]$ with the
+        induced metric;
+      \item $\{\Delta_n\colon n\in\mathbb N\}$;
+      \item $\{\lambda S^1\colon 0<\lambda\le1\}$, with the
+        intrinsic metric;
+      \item all compact $X$ such that $\diam X\le D$.
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+\begin{frame}[shrink]{Task 3.3: Solution}
+  \begin{block}{Solution}
+    \begin{enumerate}
+      \item Precompact. Every $X\subset[0,1]$ has
+        $\diam X\le1$ and
+        $N_\eps(X)\le N_\eps([0,1])<\infty$.
+      \item Not precompact. The diameters are bounded
+        ($\diam\Delta_n=1$), but
+        $N_\eps(\Delta_n)=n$ for every $0<\eps<1$,
+        so the uniform covering condition fails.
+      \item Precompact. The intrinsic diameter is
+        $\pi\lambda\le\pi$, and
+        $N_\eps(\lambda S^1)=N_{\eps/\lambda}(S^1)$
+        is uniformly bounded for $\lambda\le1$.
+      \item Not precompact for $D>0$. The diameter bound holds, but
+        uniform covering numbers fail: $D\Delta_n$ has
+        diameter $D$ and $N_{D/2}(D\Delta_n)=n$.
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+\begin{frame}[shrink]{Task 3.4 (Sheet 4): Grids and Lattices}
+  \begin{block}{Problem 4}
+    \begin{enumerate}
+      \item Let $X_n$ be the square grid of mesh $1/n$ in
+        $[0,1]^2$, equipped with the Euclidean metric. Prove that
+        $X_n\to[0,1]^2$ in GH distance and give an explicit upper
+        bound for $\GH(X_n,[0,1]^2)$.
+      \item Prove that
+        \[
+          \GH(\mathbb R^2,\mathbb Z^2)
+          =d_H(\mathbb R^2,\mathbb Z^2).
+        \]
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+\begin{frame}[shrink]{Task 3.4: Solution}
+  \begin{block}{Solution}
+    (a) The grid
+    \[
+      X_n=\left\{\left(\frac{i}{n},\frac{j}{n}\right):
+      0\le i,j\le n\right\}
+    \]
+    is a $\delta$-net in $Q=[0,1]^2$ with
+    \[
+      \delta=\frac{\sqrt2}{2n}.
+    \]
+    Hence
+    \[
+      \GH(X_n,Q)\le\delta=\frac{\sqrt2}{2n}\longrightarrow0.
+    \]
+
+  \end{block}
+\end{frame}
+
+\begin{frame}[shrink]{Task 4.1: Degenerating Sequences}
+  \begin{block}{Problem 5}
+    Come up with
+    \begin{enumerate}
+      \item a sequence $X_n\xrightarrow[GH]{}\Delta_1$ such that the
+        finite numbers $\dens(X_n)$ are unbounded;
+      \item a sequence of compact Riemannian manifolds of uniformly
+        bounded curvature, GH-converging to a manifold of strictly
+        lower dimension.
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+\begin{frame}[shrink]{Task 4.1: Solution}
+  \begin{block}{Solution}
+    \begin{enumerate}
+      \item Take $X_n=\frac1n\Delta_n$. Then
+        \[
+          \dens(X_n)=n,
+          \qquad
+          \GH(X_n,\Delta_1)
+          =\frac{\diam X_n}{2}
+          =\frac1{2n}\longrightarrow0.
+        \]
+      \item Take the flat product tori
+        \[
+          X_n=S^1\times (S^1)_{1/n},
+        \]
+        where $(S^1)_{1/n}$ is the circle of radius $1/n$.
+        Their Gaussian curvature is identically $0$, hence
+        uniformly bounded. As $n\to\infty$ the second factor
+        collapses and
+        \[
+          X_n\xrightarrow[GH]{}S^1,
+        \]
+        a manifold of dimension $1<2$.
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+\begin{frame}[shrink]{Task 4.2: Punctured Spheres}
+  \begin{block}{Problem 6}
+    \begin{enumerate}
+      \item Let $X_n$ be the Euclidean sphere $S^2$ with the removed
+        ball of radius $1/n$, equipped with the corresponding
+        intrinsic metric. Show that
+        \[
+          \lim_{n\to\infty}\GH(X_n,S^2)=0.
+        \]
+      \item Show that, for the one-dimensional sphere $S^1$, the
+        similar statement is false.
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+\begin{frame}[shrink]{Task 4.2: Solution}
+  \begin{block}{Solution}
+    (a) The removed cap has diameter $O(1/n)$. Pair each removed point
+    with a boundary point and use the identity elsewhere. The detour
+    around the cap changes intrinsic distances by $O(1/n)$, so the
+    corresponding relation has distortion $O(1/n)$. Hence
+    \[
+      \GH(X_n,S^2)\le \frac{C}{n}\longrightarrow0.
+    \]
+
+    (b) For $S^1$, removing an arc of length $2/n$ with the intrinsic
+    metric leaves an interval of length
+    \[
+      2\pi-\frac2n.
+    \]
+    Its diameter tends to $2\pi$, while $\diam S^1=\pi$. Therefore
+    \[
+      \GH(X_n,S^1)
+      \ge \frac12\left|\diam X_n-\diam S^1\right|
+      \longrightarrow \frac{\pi}{2}>0,
+    \]
+    so $X_n$ does not converge to $S^1$ in GH distance.
+  \end{block}
+\end{frame}
+
+\end{document}

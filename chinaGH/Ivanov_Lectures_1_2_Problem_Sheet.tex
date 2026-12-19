@@ -1,0 +1,311 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,landscape,margin=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{schoolblue}{HTML}{17365D}
+\definecolor{boxblue}{HTML}{EAF2F8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\setlength{\columnsep}{9mm}
+\setlength{\columnseprule}{0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+
+\newcommand{\diam}{\mathop{\mathrm{diam}}}
+\newcommand{\distortion}{\mathop{\mathrm{dist}}}
+\newcommand{\dens}{\mathop{\mathrm{dens}}}
+\newcommand{\GH}{d_{\mathrm{GH}}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+
+\newenvironment{problems}{
+  \begin{enumerate}[label=\textbf{\arabic*.}]
+}{\end{enumerate}}
+
+\newtcolorbox{theorybox}[1]{
+  colback=boxblue,
+  colframe=schoolblue,
+  title=\textbf{#1},
+  fonttitle=\small\bfseries,
+  fontupper=\footnotesize,
+  boxrule=0.5pt,
+  arc=1mm,
+  left=2mm,right=2mm,top=1mm,bottom=1mm,
+  before skip=7pt,after skip=7pt
+}
+
+\newcommand{\sheetheader}[1]{%
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr}
+    \textbf{School on Metric Geometry and GH Distance} & \textbf{Peking University --- 19 October 2026}
+  \end{tabular*}
+  \vspace{2pt}\hrule\vspace{5pt}
+  \begin{center}
+    {\color{schoolblue}\Large\bfseries Problem Sheet: Lectures 1--2}\par
+    \vspace{1pt}
+    {\small Alexander O. Ivanov's minicourse \quad | \quad #1}
+  \end{center}
+  \vspace{3pt}
+}
+
+\begin{document}
+\pagestyle{empty}
+\sheetheader{Side 1: Lecture 1}
+
+\small
+\begin{multicols}{2}
+\raggedcolumns
+{\normalsize\bfseries Lecture 1: Hausdorff and Gromov--Hausdorff distances.}\par\smallskip
+
+\begin{theorybox}{Distances and Hausdorff distance}
+A \emph{distance} may take the value $\infty$ and is symmetric with
+$\rho(x,x)=0$. Adding the triangle inequality gives a generalized
+pseudometric; positive definiteness gives a generalized metric.
+For nonempty $A,B\subset X$,
+\[
+ d_H(A,B)=\max\Bigl\{\sup_{a\in A}|aB|,\sup_{b\in B}|Ab|\Bigr\}.
+\]
+Equivalently, $d_H(A,B)$ is the least radius for which each set lies in the
+corresponding closed neighbourhood of the other.
+\end{theorybox}
+
+\begin{problems}
+\item On $\mathbb R$, classify each function as precisely as possible: a
+distance, generalized pseudometric, generalized metric, or metric:
+\[
+ |x-y|,\qquad |x^2-y^2|,\qquad |x-y|^2,\qquad
+ \frac{|x-y|}{1+|x-y|}.
+\]
+For every failed property, give an explicit counterexample.
+
+\item Compute $d_H(A,B)$ and identify points realizing the directed
+suprema:
+\begin{enumerate}[label=(\alph*),leftmargin=6mm,itemsep=1pt,topsep=1pt]
+\item $A=[0,1]\cup[2,3]$, $B=[0,3]\subset\mathbb R$;
+\item $A$ is the closed unit disk and $B$ its boundary circle;
+\item $A=\{0,\frac{3}{2}, 5\}$ and $B=\{\frac{1}{2},2, 3, \frac{11}{2}\}\subset\mathbb R$.
+\end{enumerate}
+
+\end{problems}
+
+\begin{theorybox}{Correspondences and distortion}
+A correspondence $R\subset X\times Y$ has surjective projections. Its
+distortion is
+\[
+ \distortion R=\sup\Bigl\{\bigl||xx'|-|yy'|\bigr|:
+ (x,y),(x',y')\in R\Bigr\},
+\]
+\[
+ \GH(X,Y)=\tfrac12\inf_{R\in\cR(X,Y)}\distortion R.
+\]
+If $\tau\subset\sigma$, then $\distortion\tau\le\distortion\sigma$, and
+$\distortion(\tau\circ\sigma)\le\distortion\sigma+\distortion\tau$.
+\end{theorybox}
+
+\begin{problems}
+\setcounter{enumi}{2}
+\item Let $X=\{0,1\}$ and $Y=\{0,2\}$ with the induced Euclidean metrics.
+Compute the distortion of $R=\{(0,0),(1,2)\}$. Then construct two relations
+for which
+\[
+ \distortion(\tau\circ\sigma)<\distortion\sigma+\distortion\tau.
+\]
+
+\end{problems}
+
+\columnbreak
+
+\begin{theorybox}{Elementary GH estimates}
+For bounded metric spaces,
+\[
+ 2\GH(\Delta_1,X)=\diam X,
+ \qquad
+ |\diam X-\diam Y|\le2\GH(X,Y),
+\]
+and
+\[
+ 2\GH(\lambda X,\mu X)=|\lambda-\mu|\diam X,
+ \qquad
+ \GH(\lambda X,\lambda Y)=\lambda\GH(X,Y).
+\]
+The full relation $X\times Y$ gives
+$2\GH(X,Y)\le\max\{\diam X,\diam Y\}$.
+\end{theorybox}
+
+\begin{problems}
+\setcounter{enumi}{3}
+\item Let $X_a$ and $X_b$ be two-point spaces whose nonzero distances are
+$a,b>0$. Compute $\GH(X_a,X_b)$ and exhibit an optimal correspondence.
+Use the answer to identify all equality cases among the elementary diameter
+bounds for this family.
+
+\item Let $X$, $Y$ be two linear normed spaces such that $\GH(X, Y) < \infty$. Prove that $d_{GH}(X, Y) = 0.$
+\end{problems}
+
+\begin{theorybox}{Irreducible correspondences}
+A correspondence is \emph{irreducible} if none of its proper subrelations is
+a correspondence. Such a relation has block form
+\[
+ R=\bigcup_{i\in I}(X_i\times Y_i),
+ \qquad
+ \min\{\#X_i,\#Y_i\}=1,
+\]
+for partitions $X=\bigsqcup_iX_i$ and $Y=\bigsqcup_iY_i$. It is enough to
+minimize distortion over irreducible correspondences.
+\end{theorybox}
+
+\begin{problems}
+\setcounter{enumi}{5}
+\item List and count all irreducible correspondences between two labeled
+three-point sets. Separate the bijections from the non-bijective block type,
+and justify that no other type occurs.
+
+\item Let $X,Y$ be three-point metric spaces. Write their side lengths in
+nondecreasing order as
+$\rho_1\le\rho_2\le\rho_3$ and
+$\nu_1\le\nu_2\le\nu_3$. Prove that
+\[
+ 2\GH(X,Y)=\max_{1\le i\le3}|\rho_i-\nu_i|.
+\]
+Apply the formula to $(\rho_1,\rho_2,\rho_3)=(1,2,3)$ and
+$(\nu_1,\nu_2,\nu_3)=(1,9,10)$, and display an optimal correspondence.
+\end{problems}
+
+\begin{theorybox}{Suggested workflow}
+For a finite GH computation: first restrict to irreducible
+correspondences, classify their block types, compute each distortion, and
+only then minimize. Diameter inequalities provide quick lower bounds and a
+check on the result.
+\end{theorybox}
+
+\end{multicols}
+
+\newpage
+\sheetheader{Side 2: Lecture 2}
+
+\small
+\begin{multicols}{2}
+\raggedcolumns
+{\normalsize\bfseries Lecture 2: Properties of the Gromov--Hausdorff distance.}\par\smallskip
+
+\begin{theorybox}{Continuity and covering data}
+The diameter is $2$-Lipschitz:
+\[
+ |\diam X-\diam Y|\le 2\GH(X,Y).
+\]
+The density $\dens(X)$ is the least cardinality of an everywhere dense subset.
+The covering number $N_\eps(X)$ is the least size of a finite $\eps$-network,
+with value $\infty$ if no such network exists. Under GH convergence,
+\[
+ \dens(X)\le\liminf_n\dens(X_n),
+ \qquad
+ N_\eps(X)\le\liminf_n N_\eps(X_n).
+\]
+\end{theorybox}
+
+\begin{problems}
+\item Compute $\dens(X)$ for $X=\mathbb R$, $\mathbb Q$,
+$\mathbb Z$ with the discrete metric, and a discrete space of cardinality
+$\kappa$. Prove that $X$ is separable exactly when
+$\dens(X)\le\aleph_0$.
+
+\item Compute $N_\eps(X)$ for $X=[0,1]$, the $n$-point simplex
+$\Delta_n$, and the Euclidean unit circle. State carefully what happens at
+the critical radii. Deduce the characterization of total boundedness by
+finiteness of all covering numbers.
+
+\item Prove the scaling rules
+\[
+ \dens(\lambda X)=\dens(X),
+ \qquad N_\eps(\lambda X)=N_{\eps/\lambda}(X).
+\]
+Apply them to $\lambda\Delta_n$ and the circle of radius $\lambda$, and
+compute $\lim_{\eps\to0+}\eps N_\eps(\lambda S^1)$.
+\end{problems}
+
+\begin{theorybox}{Limits of compact spaces}
+If compact spaces $X_n$ converge to $X$ in GH distance, then $X$ is totally
+bounded, its completion $\overline X$ is compact, and
+$\GH(X,\overline X)=0$. Completeness itself is not preserved because GH is a
+pseudometric on arbitrary metric spaces.
+\end{theorybox}
+
+\begin{problems}
+\setcounter{enumi}{3}
+\item Give a sequence $X_n\to\Delta_1$ such that the finite numbers
+$\dens(X_n)$ are unbounded. Then explain why the constant
+sequence $[0,1]$ also converges to the noncomplete space $(0,1)$. Which
+properties are preserved in these examples, and which are not?
+\end{problems}
+
+\columnbreak
+
+\begin{theorybox}{Distances to simplexes}
+For every bounded $X$,
+\[
+ \GH(X,\Delta_1)=\tfrac12\diam X.
+\]
+If $\#X<n$, then
+\[
+ 2\GH(X,\Delta_n)=\max\{1,\diam X-1\}.
+\]
+If $\#X=n<\infty$ and
+$\varepsilon(X)=\min{|xy|:x\ne y}$, then
+\[
+ 2\GH(X,\Delta_n)=\max\{1-\varepsilon(X),\diam X-1\}.
+\]
+\end{theorybox}
+
+\begin{problems}
+\setcounter{enumi}{4}
+\item Compute $\GH(X,\Delta_1)$ when $X=[0,1]$, $X=\Delta_n$, and when $X$
+is a Euclidean circle or sphere of radius $R$. Explain why an isometric
+embedding $\Delta_1\hookrightarrow\Delta_n$ does not imply zero GH distance.
+
+\item Verify the simplex formulas for
+$X=\{0,\tfrac12\}$ versus $\Delta_3$ and for
+$X=\{0,\tfrac12,2\}$ versus $\Delta_3$. In each case construct a
+correspondence attaining the stated distortion.
+\end{problems}
+
+\begin{theorybox}{Uniform convergence of metrics}
+For metrics $\rho_k,\rho$ on one fixed set $X$,
+\[
+ \|\rho_k-\rho\|_\infty=\sup_{x,y\in X}|\rho_k(x,y)-\rho(x,y)|
+\]
+implies
+\[
+ \GH\bigl((X,\rho_k),(X,\rho)\bigr)
+ \le\tfrac12\|\rho_k-\rho\|_\infty.
+\]
+The converse fails: GH convergence is insensitive to relabeling points.
+\end{theorybox}
+
+\begin{problems}
+\setcounter{enumi}{6}
+\item Let $X_n=\{k/n:0\le k\le n\}\subset[0,1]$. Compute
+$d_H(X_n,[0,1])$, and compare the diameter, least nonzero distance, density,
+and covering numbers of $X_n$ with those of $[0,1]$. Identify which
+quantities are continuous and which are only semicontinuous along this
+sequence.
+\end{problems}
+
+\begin{theorybox}{Suggested workflow}
+To prove GH convergence, first look for a common realization or a natural
+correspondence. To disprove continuity of a numerical invariant, compare it
+with the semicontinuity inequalities and remember that GH convergence forgets
+labels and completion.
+\end{theorybox}
+
+\end{multicols}
+\end{document}

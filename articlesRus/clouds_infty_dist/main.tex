@@ -1,0 +1,27 @@
+\documentclass[a4paper]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{geometry}
+\usepackage{setspace} % Для управления интервалами
+\usepackage{myrussian}
+
+\addbibresource{refs_1.bib}
+\geometry{
+  left=3cm,
+  right=1cm,
+  top=2cm,
+  bottom=2cm
+}
+
+% Убираем нумерацию страниц на титульном листе
+% \pagestyle{empty}
+
+\begin{document}
+\section[defins]{Обозначения}
+\input{defins.tex}
+\section[L reg spaces]{\( L \) регулярные пространства}
+\input{lreg.tex}
+\section[distspectre]{Разрыв в спектре расстояний}
+\input{distspectre.tex}
+\end{document}

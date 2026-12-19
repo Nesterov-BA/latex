@@ -1,0 +1,1693 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=30mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+ pdftitle={Topology and Lipschitz Geometry of Gromov--Hausdorff Clouds},
+ pdfauthor={Ivan N. Mikhailov, Alexey V. Naianzin, Boris A. Nesterov}
+}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\GH}{d_{GH}}
+\newcommand{\LG}{d_L}
+\newcommand{\C}[1]{[#1]}
+\newcommand{\UM}{\mathcal U}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\dis}{\operatorname{dis}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dil}{\operatorname{dil}}
+\newcommand{\Ult}{\mathbf U}
+\newcommand{\card}{\#}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=*}
+\emergencystretch=2em
+\title{Topology and Lipschitz Geometry\\of Gromov--Hausdorff Clouds}
+% Affiliation sources:
+% https://lomonosov-msu.ru/archive/Lomonosov_2025/data/38051/180174_uid903777_report.pdf
+% https://www.mathnet.ru/eng/person192187
+% https://dfgm.math.msu.su/files/0students/2026-dip-nesterov.pdf
+\author{%
+ Ivan N. Mikhailov\textsuperscript{1},
+ Alexey V. Naianzin\textsuperscript{2},\\
+ Boris A. Nesterov\textsuperscript{1}\\[6pt]
+ \small\textsuperscript{1}Faculty of Mechanics and Mathematics,\\
+ \small Lomonosov Moscow State University, Moscow, Russia\\[3pt]
+ \small\textsuperscript{2}Moscow Institute of Physics and Technology\\
+ \small (National Research University), Dolgoprudny, Russia
+}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For the proper ultrametric space $U=\N_0$ with
+$d_U(m,n)=\max\{m,n\}$ off the diagonal, we construct an isometric
+$1$-Lipschitz circle retract of its full Gromov--Hausdorff cloud and
+prove that the retraction is a homotopy equivalence. The essential-loop
+diameter of $\C{U}$ is $1/4$, yielding the exact formula
+$\LG(\C{U},\C{\lambda U})=|\ln\lambda|$.
+Replacing the levels $n$ by $n+\ln(1+n)$ gives a space $V$ such that
+$\GH(V,\lambda U)=\infty$ for every $\lambda>0$, but
+$\LG(\C{U},\C{V})=0$. Explicit bi-Lipschitz bijections of the full
+clouds have constants tending to one. More generally, nondecreasing
+concave sublinear changes of the distances of any ultrametric space
+preserve its cloud up to zero Lipschitz distance. Consequently,
+$\LG(\C{U},\C{\lambda V})=|\ln\lambda|$, giving finite positive
+Lipschitz distances between clouds in disjoint scaling orbits.
+Arbitrary cloud members need not be proper, complete, or separable,
+and their cardinalities are unrestricted.
+\end{abstract}
+
+\section*{Introduction}
+The extended Gromov--Hausdorff distance partitions metric spaces into
+classes of finite mutual distance, called clouds. Each cloud, after
+identifying its members at zero GH distance, is a metric class.
+Continuity and homotopy are understood with respect to this GH metric,
+as specified in Section~\ref{sec:continuity}.
+This leads to two different questions: what is its homotopy type, and
+how far is it from another cloud in Lipschitz distance? Background on
+clouds and on these comparison problems can be found in
+\cite{clouds,nesterov,mikhailov-lipschitz}.
+
+The article develops one example through four stages.
+Section~\ref{sec:noncontractible} constructs a circle of circumference
+$1/2$ as an isometric $1$-Lipschitz retract of the cloud of the
+maximum-type ultrametric $U$ on $\N_0$. The retraction is defined
+using a circle-valued invariant, called the phase, determined by the
+separation distances of large-scale chain components.
+Section~\ref{sec:homotopy} proves that the phase map is a homotopy
+inverse to the circle inclusion. We use separation gaps of bounded subsets to deform the full cloud
+to radial spaces, then straighten their ordered heights to obtain a
+map into the embedded circle. We also show that the ultrametric locus
+in the cloud of any ultrametric space is a strong deformation retract.
+In particular, the ultrametric locus of $\C{U}$ has the homotopy type
+of the circle.
+
+Section~\ref{sec:lipschitz} uses the homotopy equivalence to calculate
+the essential-loop diameter exactly and to obtain a sharp uniform local
+null-homotopy radius. These facts give the exact Lipschitz distance
+between any two rescalings of $\C{U}$.
+Section~\ref{sec:logarithmic} introduces a logarithmic change of the
+levels of $U$. We first prove that the resulting cloud $\C{V}$ is
+outside the scaling orbit of $\C{U}$, and then construct invertible
+metric transformations showing that their Lipschitz pseudodistance is
+zero. The construction works more generally for nondecreasing concave
+sublinear changes of the distances of any ultrametric space. Combining
+this with the rescaling formula gives, in particular,
+\[
+ \LG(\C{U},\C{2V})=\ln2,
+\]
+although these two clouds cannot contain scaled copies of any common
+metric space. The distinction between equality of clouds in the GH
+partition and zero Lipschitz distance between clouds is explicit
+throughout the final section.
+
+\section{A noncontractible Gromov--Hausdorff cloud}
+\label{sec:noncontractible}
+
+\subsection{Metric conventions and cloud notation}
+We follow the notation of Mikhailov~\cite{mikhailov-lipschitz}: $\GH$
+denotes the Gromov--Hausdorff distance, $\LG$ the Lipschitz distance,
+$\C{X}$ the cloud containing $X$, and $\dil(f)$ the Lipschitz constant
+of a map. All logarithms are natural. All metric spaces are nonempty.
+We write $d_X(x,y)$, or $|xy|$ when the ambient space is clear, for the
+distance between two points. We write $U_r(A)$ for the open ball of
+radius $r$ centered at $A$ in a metric space or metric class.
+A \emph{correspondence} between $X$ and
+$Y$ is a subset $Q\subseteq X\times Y$ projecting onto both factors. Its
+distortion is
+\[
+ \dis Q=\sup\bigl\{|d_X(x,x')-d_Y(y,y')|:
+                    (x,y),(x',y')\in Q\bigr\}.
+\]
+We use the ordinary extended Gromov--Hausdorff pseudodistance, in its
+correspondence form,
+\begin{equation}\label{eq:gh}
+ \GH(X,Y)=\frac12\inf_Q\dis Q.
+\end{equation}
+It may be infinite and may vanish between nonisometric spaces.  For the standard background on
+Gromov--Hausdorff distance, see \cite{bbi}.
+
+Following
+\cite{mikhailov-lipschitz}, let $\mathcal{VGH}$ be the class of all
+nonempty metric spaces and let $\mathcal{GH}_0$ denote its quotient by
+$X\sim_0Y$ if $\GH(X,Y)=0$. The \emph{full cloud} of $X$ is
+\[
+ \C{X}=\{Y\in\mathcal{GH}_0:\GH(X,Y)<\infty\}.
+\]
+Thus $\C{X}=\C{Y}$ if and only if $\GH(X,Y)<\infty$.
+We write a representative $Y$ for its zero-distance type; square brackets
+around a metric space always denote its cloud. Quotient types can be
+coded by sets, for example by taking the set of metric-space codes of
+least rank in each type, so they are not used as proper-class elements.
+The notation $\Delta_1$ denotes the one-point space, and $\C{\Delta_1}$
+is the cloud of bounded metric spaces.
+
+A pseudometric will always be replaced by its metric quotient when
+necessary. A correspondence between pseudometric spaces induces a
+correspondence between their metric quotients with the same distortion.
+Inverting a correspondence preserves distortion, and composing
+correspondences gives
+\begin{equation}\label{eq:composition}
+ \dis(S\circ Q)\le \dis Q+\dis S.
+\end{equation}
+Indeed, choose intermediate partners for two pairs in the composite and
+insert their distance in the intermediate space.
+
+\subsection{Proper classes, continuity, and homotopies}
+\label{sec:continuity}
+Clouds are proper classes \cite{nesterov}. We work in
+von Neumann--Bernays--G\"odel set theory and use the metric continuity
+convention of \cite[Section~2.3]{mikhailov-lipschitz}. For the
+set-filtered treatment of topological classes, see
+\cite[Section~1]{bogaty-tuzhilin} and \cite{topological-classes}.
+
+A class map $f:\C{X}\to\C{Y}$ is continuous at $A$ if, for every
+$\varepsilon>0$, there is $\delta>0$ such that
+\[
+ \GH(A,B)<\delta\quad\Longrightarrow\quad
+ \GH(f(A),f(B))<\varepsilon\qquad(B\in\C{X}).
+\]
+The same convention applies to subclasses and to maps to or from
+ordinary metric spaces. A homotopy is a class map
+$H:\mathcal X\times[0,1]\to\mathcal Y$ jointly continuous for the
+product metric $d((A,s),(B,t))=\GH(A,B)+|s-t|$. Homotopy equivalences,
+contractions, and strong deformation retractions have their usual
+definitions with this continuity requirement. Thus homotopy types
+always refer to the GH metric; the Lipschitz pseudodistance compares
+whole clouds and plays no role in this convention.
+
+Compositions and finite concatenations of such homotopies are
+continuous by the usual metric arguments. The image of a set under a
+class map is a set. In particular, a loop, disk, or sphere, together
+with a homotopy on its domain, has set-sized image, where the induced
+metric gives an ordinary topology. The usual arguments with fundamental
+groups therefore apply. Existence of a class map or homotopy means
+quantification over class relations, without forming a set of all
+such maps.
+
+\subsection{The model space}
+
+Our model is the proper ultrametric space
+\begin{equation}\label{eq:model}
+ U=(\N_0,d_U),\qquad
+ d_U(m,n)=
+ \begin{cases}0,&m=n,\\ \max\{m,n\},&m\ne n,\end{cases}
+ \qquad \N_0=\{0,1,2,\ldots\}.
+\end{equation}
+Put $\T=\R/\Z$ and equip it with the two metrics
+\[
+ d_{\T}([s],[t])=\min_{k\in\Z}|s-t-k|,
+ \qquad \rho=\tfrac12 d_{\T}.
+\]
+Thus $(\T,\rho)$ is the intrinsic metric circle of circumference $1/2$.
+
+Every GH cloud is a length space in its GH metric
+(see \cite{topological-classes}), and hence path connected.
+Consequently, its fundamental group is independent of
+the choice of basepoint up to isomorphism.
+
+The maps in the following theorem are constructed below:
+the circle map $\iota$ in Lemma~\ref{lem:circle}
+and the phase map $p$ in Definition~\ref{def:phase}.
+
+\begin{theorem}\label{thm:retract}
+There are an isometric embedding $\iota:(\T,\rho)\to\C{U}$
+and a $1$-Lipschitz map $p:\C{U}\to(\T,\rho)$ such that
+\[
+ p\iota=\id_{\T},\qquad \iota([0])=U.
+\]
+Consequently, the fundamental group of $\C{U}$ contains
+an infinite cyclic subgroup as a retract. In particular,
+$\C{U}$ is neither simply connected nor contractible.
+\end{theorem}
+
+\subsection{Partitions and eventual matching}
+For a nonempty proper subset $A$ of $Y$, its \emph{separation} is
+\[
+ \sigma_Y(A)=d_Y(A,Y\setminus A)
+ =\inf\{d_Y(a,b):a\in A,\ b\in Y\setminus A\}.
+\]
+The infimum need not be attained.
+For a relation $Q\subseteq Y\times Z$, write
+$Q(A)=\{z:(a,z)\in Q\text{ for some }a\in A\}$.
+
+\begin{lemma}[Transport of separated subsets]\label{lem:cut-transport}
+Let $Q\subseteq Y\times Z$ be a correspondence with
+$\dis Q\le\delta<\infty$. Let $A\subset Y$ be nonempty and proper.
+If $B=Q(A)$ satisfies $Q^{-1}(B)=A$, then $B$ is proper and
+\[
+ |\sigma_Y(A)-\sigma_Z(B)|\le\delta.
+\]
+If $A$ is bounded, so is $B$, and
+$|\diam A-\diam B|\le\delta$.
+The condition $Q^{-1}(Q(A))=A$ always holds when
+$\sigma_Y(A)>\delta$.
+\end{lemma}
+\begin{proof}
+Under the stated condition, $Q$ restricts to correspondences on the
+two sides of the cut. Comparing
+cross-cut distances and taking infima proves the separation estimate;
+taking suprema within $A$ and $B$ proves the diameter estimate.
+If $\sigma_Y(A)>\delta$, a point of $Z$ cannot have partners in both
+$A$ and its complement, since their distance would be at most
+$\delta$. This proves the last assertion.
+\end{proof}
+
+\begin{definition}
+A partition $\mathcal P$ of $Y$ into infinitely many nonempty subsets is
+\emph{admissible} if its parts have a common finite diameter bound and,
+for each finite $R\ge0$, only finitely many $A\in\mathcal P$ satisfy
+$\sigma_Y(A)\le R$.
+\end{definition}
+
+Every bounded subset $E\subseteq Y$ meets only finitely many parts of an
+admissible partition. If it meets at least two, each part it meets has
+separation at most $\diam E$.
+
+\begin{lemma}[Eventual matching]\label{lem:matching}
+Let $\mathcal P_Y,\mathcal P_Z$ be admissible partitions of $Y,Z$, and
+let $Q\subseteq Y\times Z$ be a correspondence with
+$\dis Q\le\delta<\infty$. There are finite subfamilies
+$\mathcal F_Y\subseteq\mathcal P_Y$ and
+$\mathcal F_Z\subseteq\mathcal P_Z$, and a bijection
+\[
+ \beta:\mathcal P_Y\setminus\mathcal F_Y
+       \longrightarrow\mathcal P_Z\setminus\mathcal F_Z
+\]
+such that, for each surviving part $A$,
+\begin{equation}\label{eq:matched}
+ Q(A)=\beta(A),\qquad Q^{-1}(\beta(A))=A,\qquad
+ |\sigma_Y(A)-\sigma_Z(\beta(A))|\le\delta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose diameter bounds $M_Y,M_Z$. Form the bipartite graph whose vertices
+are the parts, with an edge $AB$ if $Q\cap(A\times B)\ne\varnothing$.
+Every vertex has a neighbor. The graph is locally finite: $Q(A)$ has
+diameter at most $M_Y+\delta$, so meets only finitely many parts of
+$\mathcal P_Z$, and the inverse argument applies to vertices on the other
+side.
+
+The families
+\[
+ \mathcal B_Y=\{A:\sigma_Y(A)\le M_Z+\delta\},\qquad
+ \mathcal B_Z=\{B:\sigma_Z(B)\le M_Y+\delta\}
+\]
+are finite. If $A\notin\mathcal B_Y$, every neighbor $B$ has $A$ as its
+only neighbor. Otherwise, pairs $(a,b)\in Q\cap(A\times B)$ and
+$(a',b')\in Q\cap(A'\times B)$, with $A'\ne A$, would give
+\[
+ \sigma_Y(A)\le d_Y(a,a')\le d_Z(b,b')+\delta\le M_Z+\delta.
+\]
+Symmetrically, if $B\notin\mathcal B_Z$, every neighbor of $B$ has degree
+one. Denoting neighbor families by $N(\cdot)$, delete
+\[
+ \mathcal F_Y=\mathcal B_Y\cup N(\mathcal B_Z),\qquad
+ \mathcal F_Z=\mathcal B_Z\cup N(\mathcal B_Y).
+\]
+Both are finite. Every surviving vertex belongs to an isolated edge of
+the original graph, and the other endpoint survives as well. These edges
+define $\beta$ and prove the first two assertions in \eqref{eq:matched}.
+
+For a matched pair, $Q$ restricts to correspondences on the two sides
+of the cut. The cross-cut comparison used in
+Lemma~\ref{lem:cut-transport} gives the separation estimate.
+\end{proof}
+
+\subsection{Chain components and an asymptotic phase}
+For $h>0$, two points lie in the same \emph{$h$-chain component} if a
+finite chain joins them with every consecutive distance at most $h$.
+Let $\mathcal P_h(Y)$ be the resulting partition.
+
+\begin{lemma}\label{lem:structure}
+Let $Y\in\C{U}$, let $Q\subseteq U\times Y$ be a correspondence with
+$\dis Q\le\delta<\infty$, and let $h>0$ with $h\ge\delta$. For $n\in\N_0$ put
+$C_n=Q(\{n\})$.
+\begin{enumerate}
+\item If $n>h+\delta$, then $C_n$ is an $h$-chain component, $n$ is the
+only partner of each of its points, and
+\begin{equation}\label{eq:fibers}
+ \diam C_n\le\delta,\qquad n-\delta\le\sigma_Y(C_n)\le n+\delta.
+\end{equation}
+\item The remaining $h$-chain components, called \emph{low}, are finitely
+many. All partners of their points are at most $h+\delta$, and every low
+component $C$ satisfies
+\begin{equation}\label{eq:low}
+ \sigma_Y(C)\le h+2\delta+1.
+\end{equation}
+The union of the low components has diameter at most $h+2\delta$.
+\end{enumerate}
+In particular, $\mathcal P_h(Y)$ is admissible for every
+$h>2\GH(Y,U)$.
+\end{lemma}
+\begin{proof}
+If $(m,y),(m',y')\in Q$ and $m\ne m'$, then
+$\max\{m,m'\}\le d_Y(y,y')+\delta$. Thus a point with two distinct
+partners has both partners at most $\delta$, and points at distance at
+most $h$ have no distinct partners greater than $h+\delta$. Moreover,
+points with a common partner are at distance at most $\delta\le h$, so
+they lie in one $h$-chain component.
+
+(i) Let $n>h+\delta$. The set $C_n$ is nonempty and has diameter at most
+$\delta\le h$, so it is $h$-chain connected. A point within $h$ of $C_n$
+has no partner other than $n$, so it lies in $C_n$. Hence $C_n$ is a
+component. Since $n>\delta$, its points have no partner other than $n$.
+Every point outside $C_n$ therefore has only partners different from
+$n$, and is at distance at least $n-\delta$ from $C_n$. A partner of $0$
+lies outside $C_n$ and within $n+\delta$ of every point of $C_n$.
+
+(ii) A component other than those in (i) contains no point with a
+partner greater than $h+\delta$. Distinct low components have disjoint
+sets of partners in $\{0,\ldots,\lfloor h+\delta\rfloor\}$, so there are
+finitely many of them. Two points of low components are at distance at
+most $h+2\delta$. Finally, put $\ell=\lfloor h+\delta\rfloor+1$. The
+component $C_\ell$ from (i) lies within $\ell+\delta\le h+2\delta+1$ of
+every point of a low component.
+
+If $h>2\GH(Y,U)$, we may choose $Q$ with $\dis Q\le h$. All components
+then have diameter at most $h+2\delta$, and only finitely many have
+separation at most a given $R$.
+\end{proof}
+
+For $h>2\GH(Y,U)$ define, with a real variable $R\ge0$,
+\begin{equation}\label{eq:count}
+ N_{Y,h}(R)=\card\{C\in\mathcal P_h(Y):\sigma_Y(C)\le R\}.
+\end{equation}
+
+\begin{lemma}\label{lem:counting}
+Let $Y\in\C{U}$ and $h>2\GH(Y,U)$. Then
+$N_{Y,h}(R)=R+O(1)$ as $R\to\infty$. If also $h'>2\GH(Y,U)$,
+then $N_{Y,h}(R)-N_{Y,h'}(R)$ is a fixed integer for all sufficiently
+large $R$.
+\end{lemma}
+\begin{proof}
+Choose $Q$ with $\dis Q\le\delta\le\min\{h,h'\}$ and apply
+Lemma~\ref{lem:structure} at both scales. Put
+$n_1=\max\{h,h'\}+\delta$. For $n>n_1$, the sets $C_n$ are components at
+both scales, with the same separations. At either scale, all other
+components form a finite family. Once $R$ exceeds their separations,
+each count equals the cardinality of its finite family plus
+$\card\{n>n_1:\sigma_Y(C_n)\le R\}$. By \eqref{eq:fibers}, the latter
+number is $R+O(1)$. The difference of the two counts is the difference
+of the cardinalities of the two finite families.
+\end{proof}
+
+Consequently the number
+\[
+ \alpha_h(Y)=\limsup_{R\to\infty}\bigl(N_{Y,h}(R)-R\bigr)
+\]
+is finite, and its class modulo $\Z$ is independent of
+$h>2\GH(Y,U)$.
+
+\begin{definition}\label{def:phase}
+The \emph{phase} of $Y\in\C{U}$ is
+\begin{equation}\label{eq:phase}
+ p(Y)=[-\alpha_h(Y)]\in\T,
+\end{equation}
+where $h>2\GH(Y,U)$ is any chain scale.
+\end{definition}
+The definition is intrinsic and makes no choice of a correspondence.
+
+\begin{proposition}\label{prop:phase}
+For $Y,Z\in\C{U}$,
+\begin{equation}\label{eq:phase-stability}
+ d_{\T}(p(Y),p(Z))\le2\GH(Y,Z).
+\end{equation}
+In particular, $p$ descends to the zero-distance quotient and is
+$1$-Lipschitz as a map to $(\T,\rho)$.
+\end{proposition}
+\begin{proof}
+Choose chain scales $h>2\GH(Y,U)$ and $h'>2\GH(Z,U)$ for $Y$ and $Z$,
+abbreviating their counting functions and discrepancies to $N_Y,N_Z,\alpha_Y,\alpha_Z$.
+For a correspondence of finite distortion $\delta$, apply
+Lemma~\ref{lem:matching} to these partitions and put
+$k_Y=\card\mathcal F_Y$, $k_Z=\card\mathcal F_Z$. For all sufficiently
+large $R$, all exceptional components are counted, and
+\[
+ N_Y(R)-k_Y\le N_Z(R+\delta)-k_Z,\qquad
+ N_Z(R)-k_Z\le N_Y(R+\delta)-k_Y.
+\]
+Subtract $R$ and take upper limits. Since $R$ is real, translation by
+$\delta$ gives
+\[
+ |\alpha_Y-\alpha_Z-(k_Y-k_Z)|\le\delta.
+\]
+The integer $k_Y-k_Z$ disappears modulo $\Z$. Infimizing over
+correspondences proves \eqref{eq:phase-stability}, including when the GH
+distance is zero.
+\end{proof}
+
+\subsection{An isometric circle and noncontractibility}
+On $S=\{*\}\sqcup\N_0$, define, for $0\le t\le1$, a
+pseudoultrametric with zero diagonal and
+\begin{equation}\label{eq:circle}
+ d_t(*,n)=n+t,\qquad d_t(m,n)=\max\{m,n\}+t\quad(m\ne n).
+\end{equation}
+Indeed, assign height $0$ to $*$ and height $n+t$ to $n$; every
+off-diagonal distance is the maximum of the heights. Let $U_t$ be the
+metric quotient. At $t=0$ only $*$ and $0$ are identified. Sending this
+class to $0$, and every $n\ge1$ to $n$, identifies $U_0$ with $U$.
+The relabeling $*\mapsto0$, $n\mapsto n+1$ identifies $U_1$ with $U$.
+Thus
+\begin{equation}\label{eq:endpoints}
+ U_0\cong U\cong U_1.
+\end{equation}
+Each \(U_t\) is a countable proper ultrametric space.
+
+\begin{lemma}\label{lem:circle}
+The map
+$\iota:(\T,\rho)\to\C{U}$, $\iota([t])=U_t$,
+is a well-defined isometric embedding. More precisely,
+\begin{equation}\label{eq:circle-exact}
+ p(U_t)=[t],\qquad
+ \GH(U_s,U_t)=\tfrac12d_{\T}([s],[t]).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The same-label relation, passed to the metric quotients, has
+distortion at most $|s-t|$. Hence
+\begin{equation}\label{eq:circle-upper}
+ \GH(U_s,U_t)\le\tfrac12|s-t|.
+\end{equation}
+Assume $s\le t$. Since $U_0\cong U_1$, the triangle
+inequality also gives
+\[
+ \GH(U_s,U_t)
+ \le\GH(U_s,U_0)+\GH(U_1,U_t)
+ \le\tfrac12(s+1-t).
+\]
+Combining the two estimates, we obtain
+\[
+ \GH(U_s,U_t)
+ \le\tfrac12\min\{t-s,1+s-t\}
+ =\rho([s],[t]).
+\]
+In particular, all $U_t$ belong to $\C{U}$, and
+$\iota$ is well defined and continuous.
+
+It remains to prove the reverse inequality. For large $h$,
+put $q=\lfloor h-t\rfloor$. The $h$-chain components of
+$U_t$ are the initial component represented by
+$\{*,0,\ldots,q\}$ and the singletons with labels $n>q$.
+Their separations are respectively $q+1+t$ and $n+t$.
+Therefore, for large $R$,
+\[
+ N_{U_t,h}(R)=1+\lfloor R-t\rfloor-q,
+ \qquad \alpha_h(U_t)=1-q-t.
+\]
+Here we used
+$\limsup_{R\to\infty}(\lfloor R-t\rfloor-(R-t))=0$.
+Formula~\eqref{eq:phase} yields $p(U_t)=[t]$.
+
+By Proposition~\ref{prop:phase},
+\[
+ \GH(U_s,U_t)
+ \ge\rho(p(U_s),p(U_t))
+ =\rho([s],[t]).
+\]
+Together with the upper bound, this proves
+\eqref{eq:circle-exact} and shows that $\iota$ is an
+isometric embedding.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:retract}]
+By Lemma~\ref{lem:circle} and Proposition~\ref{prop:phase},
+$\iota$ is an isometric embedding, $p$ is $1$-Lipschitz,
+and $p\iota=\id_{\T}$. Moreover, $\iota([0])=U$.
+Thus $\iota p$ is a $1$-Lipschitz retraction onto
+$\iota(\T)$.
+
+Consequently, $p_*\iota_*=\id_{\pi_1(\T,[0])}$,
+so $\pi_1(\T)\cong\Z$ is a retract of $\pi_1(\C{U})$.
+\end{proof}
+
+\begin{corollary}\label{cor:restricted}
+The map $\iota p$ restricts to a $1$-Lipschitz retraction onto
+$\iota(\T)$ on each locus in $\C{U}$ admitting proper, ultrametric, or
+proper ultrametric representatives.
+\end{corollary}
+\begin{proof}
+Each indicated locus contains the image of the retraction.
+\end{proof}
+
+\section{Homotopy type of the full cloud}
+\label{sec:homotopy}
+
+\subsection{Statement and proof strategy}
+We now strengthen Theorem~\ref{thm:retract}.
+
+\begin{theorem}\label{thm:homotopy}
+The circle inclusion $\iota:\T\to\C{U}$ and the
+phase map $p:\C{U}\to\T$ are homotopy inverses:
+$p\iota=\id_{\T}$ and $\iota p\simeq\id_{\C{U}}$.
+The homotopy from the identity to $\iota p$ can be chosen with every
+time slice $4$-Lipschitz in GH distance.
+\end{theorem}
+
+The proof has two steps. First, a bounded subset whose separation is
+much larger than its diameter is collapsed to one point. A canonical
+pseudometric records the separation gaps of all such subsets at once;
+its quotient is radial. Second, the ordered radial heights are
+interpolated to a shifted integer sequence. This produces a homotopy
+from the identity to $\iota q$ for some continuous $q:\C{U}\to\T$.
+Since $p\iota=\id_{\T}$, it follows that $q\simeq p$, which is all
+that the theorem requires.
+
+We also prove a general strong deformation retraction onto the
+ultrametric locus of any ultrametric cloud. Throughout this section,
+$s_+=\max\{s,0\}$; the positive-part function is $1$-Lipschitz.
+
+\subsection{Linear deformations of metrics}
+\begin{lemma}\label{lem:interpolation}
+Suppose that each representative $Y$ of a cloud $\mathcal X$ is
+assigned a pseudometric $\rho_Y$ on its underlying set, with
+$\|d_Y-\rho_Y\|_\infty<\infty$. Suppose also that every correspondence
+$Q\subseteq Y\times Z$ of finite distortion $\delta$ satisfies
+\[
+ |\rho_Y(y_1,y_2)-\rho_Z(z_1,z_2)|\le K\delta
+ \qquad((y_1,z_1),(y_2,z_2)\in Q),
+\]
+where $K\ge1$ is fixed. Then the metric quotients
+$\Phi_t(Y)=(Y,(1-t)d_Y+t\rho_Y)/\{d=0\}$ define a jointly
+continuous homotopy in $\mathcal X$, and
+\begin{align}
+ \GH(\Phi_s(Y),\Phi_t(Y))
+ &\le\tfrac12\|d_Y-\rho_Y\|_\infty|s-t|,\label{eq:Phi-time}\\
+ \GH(\Phi_t(Y),\Phi_t(Z))&\le K\GH(Y,Z).\label{eq:Phi-space}
+\end{align}
+\end{lemma}
+\begin{proof}
+The identity relation gives the time estimate and shows that
+$\Phi_t(Y)\in\mathcal X$. On the interpolated pseudometrics, $Q$ has
+distortion at most $((1-t)+tK)\delta\le K\delta$. Infimizing proves
+the space estimate, including independence of the representative at
+zero GH distance. The two estimates and the triangle inequality imply
+joint continuity.
+\end{proof}
+
+\subsection{Ultrametrization}
+For a metric space $Y$, define its subdominant pseudoultrametric by
+\begin{equation}\label{eq:ultrametrization}
+u_Y(y,y')=
+\inf\left\{
+\max_{0\le i<m}d_Y(y_i,y_{i+1})
+:\ m\ge1,\ y_0=y,\ y_m=y',\ y_i\in Y
+\right\}.
+\end{equation}
+Concatenation of chains proves the strong triangle inequality.
+Moreover, $u_Y$ is the largest pseudoultrametric bounded above by $d_Y$:
+apply the strong triangle inequality along a chain. In particular,
+$u_Y=d_Y$ when $Y$ is ultrametric.
+
+We will also use the equivalent cut formula, for $x\ne y$,
+\begin{equation}\label{eq:ultra-cuts}
+ u_Y(x,y)=\sup_{A\ni x,\,y\notin A}\sigma_Y(A).
+\end{equation}
+Every chain from $x$ to $y$ crosses each such cut, which proves one
+inequality. Conversely, if $0<r<u_Y(x,y)$, the $r$-chain component
+of $x$ excludes $y$ and has separation at least $r$. Let $r$ increase
+to $u_Y(x,y)$; when $u_Y(x,y)=0$ the first inequality suffices.
+Let $\Ult(Y)$ be the metric quotient of $(Y,u_Y)$, using
+Mikhailov's notation for the ultrametrization map
+\cite{mikhailov-ultrametric}. This ultrametrization and its GH
+nonexpansiveness are discussed in \cite{mikhailov-ultrametric}; we
+include the estimates needed here.
+
+\begin{lemma}\label{lem:ultra}
+If $Q\subseteq Y\times Z$ is a correspondence with distortion at most
+$\delta<\infty$, then
+\begin{equation}\label{eq:ultra-stability}
+ |u_Y(y,y')-u_Z(z,z')|\le\delta
+ \quad\text{whenever }(y,z),(y',z')\in Q.
+\end{equation}
+If $W$ is ultrametric and a correspondence between $Y$ and $W$ has
+distortion at most $C<\infty$, then
+\begin{equation}\label{eq:ultra-defect}
+ 0\le d_Y(y,y')-u_Y(y,y')\le2C.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Lift a finite chain in $Y$ through $Q$, prescribing the partners at its
+endpoints. Every edge increases by at most $\delta$. Taking infima and
+then applying the same argument to $Q^{-1}$ proves
+\eqref{eq:ultra-stability}.
+
+For the second assertion, choose partners $w,w'$ of $y,y'$. Since
+$u_W=d_W$, the first assertion gives
+$u_Y(y,y')\ge d_W(w,w')-C$, whereas the distortion bound gives
+$d_Y(y,y')\le d_W(w,w')+C$. Subtraction proves
+\eqref{eq:ultra-defect}.
+\end{proof}
+
+For an ultrametric space $W$, let $\UM_W\subseteq\C{W}$ denote
+the ultrametric locus. This is well defined: if $Y$ is
+ultrametric and $\GH(Y,Z)=0$, match three points of $Z$
+with points of $Y$ using arbitrarily small distortion.
+The strong triangle inequality in $Y$ passes to $Z$
+in the limit. For our model space $U$, write $\UM=\UM_U$.
+
+\begin{proposition}\label{prop:ultra-deformation}
+For every ultrametric space $W$, the locus $\UM_W$ is a
+strong deformation retract of $\C{W}$. Explicitly,
+\begin{equation}\label{eq:E}
+ E_t(Y)=(Y,d_{Y,t})/\{d_{Y,t}=0\},\qquad
+ d_{Y,t}=(1-t)d_Y+t u_Y,\quad 0\le t\le1,
+\end{equation}
+is jointly continuous, $E_0=\id$, and $E_1=\Ult$.
+Each fixed-time map $E_t$ is $1$-Lipschitz in GH distance.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:ultra} supplies the hypotheses of
+Lemma~\ref{lem:interpolation} with $\rho_Y=u_Y$ and $K=1$. Thus $E=\Phi$ is a jointly continuous
+homotopy from the identity to $\Ult$, and every $E_t$ is $1$-Lipschitz.
+Its final values are ultrametric, and $E_t(Y)=Y$ for ultrametric $Y$,
+since then $u_Y=d_Y$.
+\end{proof}
+
+\subsection{Radial spaces}
+\begin{definition}[Radial spaces]
+For a set $I$ and a function $a:I\to[0,\infty)$, let $V(a)$ be
+the metric quotient of the following pseudoultrametric on
+$\{*\}\sqcup I$:
+\begin{equation}\label{eq:radial}
+ d(*,i)=a(i),\qquad d(i,j)=\max\{a(i),a(j)\}\quad(i\ne j),
+\end{equation}
+with zero diagonal. Zero-height labels are identified with $*$, while
+repeated positive heights represent distinct points. A metric space is
+called \emph{radial} if it is isometric to some $V(a)$.
+\end{definition}
+
+Thus $V(a)$ has a root and one point for each positive height, counted
+with multiplicity. Up to isometry it depends only on the multiset of
+positive heights.
+By \eqref{eq:circle}, $U_t=V(a)$ with $a(n)=n+t$ on $\N_0$.
+Consequently, for every $L\in\R$,
+\begin{equation}\label{eq:circle-radial}
+ V\bigl(((n+L)_+)_{n\in\Z}\bigr)=\iota([L]).
+\end{equation}
+Indeed, write $L=k+\tau$ with $k\in\Z$ and $0<\tau\le1$. The positive
+values on the left are $\tau,\tau+1,\ldots$, exactly the positive heights
+of $U_\tau=\iota([L])$.
+
+\begin{lemma}\label{lem:common-index}
+If $a,a':I\to[0,\infty)$ and $\sup_{i\in I}|a(i)-a'(i)|\le C$, then
+$\GH(V(a),V(a'))\le C/2$.
+\end{lemma}
+\begin{proof}
+Pair the roots and identical indices, then pass to the metric quotients.
+Distances to the root and maxima of two heights change by at most $C$.
+\end{proof}
+
+\begin{lemma}\label{lem:radial-cloud}
+Let $V(a)\in\C{U}$, and suppose that the positive values of $a$ have
+finite sublevel sets. Then they form a nondecreasing sequence
+$(a_n)_{n\ge1}$, counted with multiplicity, and
+$\sup_n|a_n-n|<\infty$. Conversely, any nondecreasing positive
+sequence $a_n=n+O(1)$ defines a radial space in $\C{U}$.
+\end{lemma}
+\begin{proof}
+Fix $h>2\GH(V(a),U)$. A point of height greater than $h$ is at distance
+at least its height from every other point, with equality at the root,
+whereas points of height at most $h$ are within $h$ of the root. Hence
+the $h$-chain components of $V(a)$ are the singletons of the points of
+height greater than $h$, whose separations are their heights, and one
+component containing the root. For large $R$, the counting function
+\eqref{eq:count} therefore differs by a fixed integer from the number
+$N(R)$ of positive heights at most $R$. By Lemma~\ref{lem:counting},
+$|N(R)-R|\le M$ for some $M$ and all large $R$. Hence there are
+infinitely many positive heights. For large $n$, using
+$N(a_n)\ge n$ gives $a_n\ge n-M$. Since $N(s)\le n-1$ whenever
+$s<a_n$, letting $s$ increase to $a_n$ gives $a_n\le n-1+M$.
+For the converse, compare $V((a_n)_{n\ge1})$ with
+$V((n)_{n\ge1})=U$ using Lemma~\ref{lem:common-index}.
+\end{proof}
+
+\subsection{Radialization by separation gaps}
+For a metric space $Y$, a number $c\ge0$, and a nonempty bounded proper
+subset $A\subset Y$, put
+\[
+ w_{Y,c}(A)=\bigl(\sigma_Y(A)-\diam A-c\bigr)_+.
+\]
+Define
+\begin{equation}\label{eq:gap-metric}
+ r_{Y,c}(x,y)=\sup\{w_{Y,c}(A):A\text{ contains exactly one of }x,y\},
+\end{equation}
+where $A$ ranges over these subsets and $\sup\varnothing=0$.
+
+\begin{lemma}\label{lem:gap-stability}
+The function $r_{Y,c}$ is a pseudoultrametric and $r_{Y,c}\le d_Y$.
+If $Q\subseteq Y\times Z$ has distortion at most $\delta<\infty$, then
+\begin{equation}\label{eq:gap-stability}
+ |r_{Y,c}(x,y)-r_{Z,c'}(x',y')|
+ \le 2\delta+|c-c'|
+ \qquad((x,x'),(y,y')\in Q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each cut $A$ defines a pseudoultrametric equal to $w_{Y,c}(A)$ across
+the cut and zero on either side. Their supremum is a pseudoultrametric,
+bounded by $d_Y$ because $w_{Y,c}(A)\le\sigma_Y(A)$.
+
+Put $e=2\delta+|c-c'|$. A cut of weight at most $e$ contributes at
+most $e$ to the desired estimate. If $w_{Y,c}(A)>e$, then
+$\sigma_Y(A)>\delta$, so Lemma~\ref{lem:cut-transport} applies to
+$B=Q(A)$. It gives
+\[
+ |w_{Y,c}(A)-w_{Z,c'}(B)|\le e.
+\]
+If $A$ separates $x,y$, saturation $Q^{-1}(B)=A$ ensures that $B$
+separates $x',y'$. Taking suprema gives
+$r_{Y,c}(x,y)\le r_{Z,c'}(x',y')+e$. Reverse $Q$ for the other
+inequality.
+\end{proof}
+
+For $Y\in\C{U}$, choose the intrinsic cutoff
+\begin{equation}\label{eq:scales}
+ c(Y)=4\GH(Y,U)+2,
+ \qquad r_Y=r_{Y,c(Y)}.
+\end{equation}
+Write $\mathcal A(Y)$ for the subsets of positive weight and
+\begin{equation}\label{eq:heights}
+ \eta_Y(A)=\sigma_Y(A)-\diam A-c(Y)>0,
+ \qquad A\in\mathcal A(Y).
+\end{equation}
+
+\begin{lemma}\label{lem:collapse}
+The members of $\mathcal A(Y)$ are pairwise disjoint and have nonempty
+complement in $Y$. Their weights form an infinite multiset with finite
+sublevel sets. The metric quotient of $(Y,r_Y)$ is $V(\eta_Y)$, and
+\begin{equation}\label{eq:collapse-defect}
+ 0\le d_Y-r_Y\le\tfrac52 c(Y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $c=c(Y)$ and choose $Q_0\subseteq U\times Y$ with distortion
+at most $\delta$ such that $2\delta+1<c$. Put $C_n=Q_0(\{n\})$.
+For $A\in\mathcal A(Y)$, transport the cut through $Q_0^{-1}$.
+The resulting bounded subset $S\subset U$ satisfies
+\[
+ \sigma_U(S)-\diam S>c-2\delta>1.
+\]
+If $S$ contains at least two points and $n=\max S$, then
+$\diam S=n$ and $\sigma_U(S)\le n+1$, by comparison with $n+1$.
+The singletons $\{0\},\{1\}$ also have separation gap $1$.
+Consequently $S=\{n\}$ for some $n\ge2$, and saturation gives
+$A=C_n$.
+
+Thus the positive-weight subsets are disjoint fibers, and their
+complement contains $C_0$. Every positive-weight fiber is saturated.
+The same holds for every $C_n$ with $n>\delta$, and in both cases
+\[
+ \diam C_n\le\delta,\qquad n-\delta\le\sigma_Y(C_n)\le n+\delta.
+\]
+These follow directly by comparing with other labels, using $0$ for
+the upper bound. Every $n>c+2\delta$ therefore gives a positive weight,
+and every positive-weight fiber satisfies
+\begin{equation}\label{eq:gap-heights}
+ n-2\delta-c\le\eta_Y(C_n)\le n+\delta-c.
+\end{equation}
+There are infinitely many weights and only finitely many below any
+fixed bound. Formula~\eqref{eq:gap-metric} collapses each such fiber
+to one point and their complement to the root, with the radial distances.
+
+Finally, choose partners $m,n$ of $x,y$ under $Q_0$. If $m=n$,
+$d_Y(x,y)\le\delta$. Otherwise put $N=\max\{m,n\}$.
+For $N\le c+2\delta$, we have $d_Y(x,y)\le c+3\delta$.
+For $N>c+2\delta$, the positive-weight fiber $C_N$ separates $x,y$,
+so $r_Y(x,y)\ge N-2\delta-c$, while $d_Y(x,y)\le N+\delta$.
+Hence $d_Y-r_Y\le c+3\delta<5c/2$ in all cases.
+\end{proof}
+
+\begin{proposition}\label{prop:collapse}
+The metric quotients
+$\Theta_s(Y)=(Y,(1-s)d_Y+s r_Y)/\{d=0\}$ define a jointly
+continuous homotopy in $\C{U}$ from the identity to $Y\mapsto V(\eta_Y)$.
+Every $\Theta_s$ is $4$-Lipschitz in GH distance.
+\end{proposition}
+\begin{proof}
+If $Q\subseteq Y\times Z$ has distortion at most $\delta$, then
+$|c(Y)-c(Z)|\le4\GH(Y,Z)\le2\delta$. Thus
+Lemma~\ref{lem:gap-stability} bounds the distortion on the radial
+pseudometrics by $4\delta$. Apply Lemma~\ref{lem:interpolation} with
+$K=4$, using Lemma~\ref{lem:collapse} for the finite defect and the
+identification of the endpoint.
+\end{proof}
+
+\subsection{Straightening the heights}
+We use an elementary property of sorting.
+
+\begin{lemma}\label{lem:sorting}
+Let $\Gamma$ be an infinite countable set, and let
+$x,y:\Gamma\to[0,\infty)$ have finite sublevel sets and satisfy
+$\sup_\Gamma|x-y|\le\varepsilon$. If $x_{(1)}\le x_{(2)}\le\cdots$ and
+$y_{(1)}\le y_{(2)}\le\cdots$ are their nondecreasing enumerations,
+counted with multiplicity, then $|x_{(j)}-y_{(j)}|\le\varepsilon$ for
+every $j\ge1$.
+\end{lemma}
+\begin{proof}
+The indices of $x_{(1)},\ldots,x_{(j)}$ are $j$ distinct elements of
+$\Gamma$ at which $y\le x_{(j)}+\varepsilon$. Hence
+$y_{(j)}\le x_{(j)}+\varepsilon$. Exchange $x$ and $y$.
+\end{proof}
+
+Let $Y\in\C{U}$. By Lemma~\ref{lem:collapse}, the weights $\eta_Y$
+have finite sublevel sets. Since $V(\eta_Y)=\Theta_1(Y)\in\C{U}$,
+Lemma~\ref{lem:radial-cloud} lists
+them as a nondecreasing sequence $a(Y)=(a_n(Y))_{n\ge1}$ with
+$\sup_n|a_n(Y)-n|<\infty$. Define its zero extension by
+\begin{equation}\label{eq:zero-extension}
+ \widetilde a_n(Y)=
+ \begin{cases}a_n(Y),&n\ge1,\\0,&n\le0,\end{cases}
+ \qquad n\in\Z,
+\end{equation}
+so that $V(\widetilde a(Y))=V(\eta_Y)$, and put
+\begin{equation}\label{eq:L}
+ L(Y)=\liminf_{n\to\infty}\bigl(a_n(Y)-n\bigr)\in\R.
+\end{equation}
+Put $q(Y)=[L(Y)]\in\T$. For $0\le t\le1$, define
+\begin{equation}\label{eq:Psi}
+ \Psi_t(Y)=V\Bigl(\bigl((1-t)\widetilde a_n(Y)
+                  +t(n+L(Y))_+\bigr)_{n\in\Z}\Bigr).
+\end{equation}
+Then $\Psi_0(Y)=\Theta_1(Y)$, and
+\eqref{eq:circle-radial} gives $\Psi_1(Y)=\iota(q(Y))$.
+
+\begin{lemma}\label{lem:shift-matching}
+If $Q\subseteq Y\times Z$ has distortion at most $\varepsilon<\infty$,
+then, for some $k\in\Z$,
+\begin{equation}\label{eq:shift-matching}
+ \sup_{n\in\Z}|\widetilde a_n(Y)-\widetilde a_{n+k}(Z)|
+ \le4\varepsilon.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Match $A\in\mathcal A(Y)$ with $B\in\mathcal A(Z)$ when
+$Q(A)=B$ and $Q^{-1}(B)=A$. This is a partial bijection, and matched
+weights differ by at most $4\varepsilon$, by
+Lemma~\ref{lem:cut-transport} and $|c(Y)-c(Z)|\le2\varepsilon$.
+The proof of Lemma~\ref{lem:gap-stability} shows that every weight
+greater than $4\varepsilon$ is matched. Hence only finitely many
+positive weights are unmatched on either side, and all are at most
+$4\varepsilon$.
+
+Pair each unmatched weight with a newly inserted zero on the other
+side. The resulting two lists have a common countable index set,
+finite sublevel sets, and pointwise difference at most $4\varepsilon$.
+Sorting preserves this bound by Lemma~\ref{lem:sorting}. If the sorted
+lists have $m$ and $m'$ initial zeros, respectively, removing these
+zeros and extending backwards by zero gives
+\eqref{eq:shift-matching} with $k=m-m'$.
+\end{proof}
+
+\begin{proposition}\label{prop:straighten}
+Formula~\eqref{eq:Psi} defines a jointly continuous homotopy in
+$\C{U}$ from $\Theta_1$ to $\iota q$. For every $Y$ there is a finite
+$C_Y$ such that
+\begin{align}
+ \GH(\Psi_s(Y),\Psi_t(Y))&\le\tfrac12 C_Y|s-t|,
+ \label{eq:Psi-time}\\
+ \GH(\Psi_t(Y),\Psi_t(Z))&\le4\GH(Y,Z).
+ \label{eq:Psi-space}
+\end{align}
+\end{proposition}
+\begin{proof}
+Since $a_n(Y)=n+O(1)$, the number
+$C_Y=\sup_{n\in\Z}|\widetilde a_n(Y)-(n+L(Y))_+|$ is finite.
+Lemma~\ref{lem:common-index} gives the time estimate and shows that
+every $\Psi_t(Y)$ remains in the cloud.
+
+For a correspondence of distortion at most $\varepsilon$, choose $k$
+as in Lemma~\ref{lem:shift-matching}. Subtracting $n$ and taking lower
+limits as $n\to\infty$ gives
+\begin{equation}\label{eq:L-shift}
+ |L(Y)-L(Z)-k|\le4\varepsilon.
+\end{equation}
+The positive-part function therefore gives
+$|(n+L(Y))_+-(n+k+L(Z))_+|\le4\varepsilon$ for every $n$.
+Both endpoints of the interpolation satisfy the same bound after
+this shift, so all intermediate heights do as well. Reindexing
+$\Z$ does not change the radial space; Lemma~\ref{lem:common-index}
+and infimization prove \eqref{eq:Psi-space}. This also proves
+independence of zero-GH representatives. The two estimates give joint
+continuity, and $q=p\Psi_1$ is continuous.
+\end{proof}
+
+The zero extension permits heights to disappear at the root without
+breaking continuity: removing initial zeros only shifts the indices
+by an integer.
+
+\subsection{Proof of the homotopy equivalence}
+
+\begin{proof}[Proof of Theorem~\ref{thm:homotopy}]
+Concatenate $\Theta$ and $\Psi$ to obtain
+\begin{equation}\label{eq:full-homotopy}
+ K_t(Y)=
+ \begin{cases}
+  \Theta_{2t}(Y),&0\le t\le1/2,\\
+  \Psi_{2t-1}(Y),&1/2\le t\le1.
+ \end{cases}
+\end{equation}
+The endpoint identity $\Theta_1=\Psi_0$ and the two propositions give
+a jointly continuous homotopy $\id_{\C{U}}\simeq\iota q$.
+Applying $p$ gives $p\simeq q$, because $p\iota=\id_{\T}$.
+Consequently
+\[
+ \id_{\C{U}}\simeq\iota q\simeq\iota p.
+\]
+Explicitly, concatenate $K_t$ with $\iota pK_{1-t}$.
+Every time slice is $4$-Lipschitz, since the same is true of
+$\Theta_s$ and $\Psi_s$, while $\iota p$ is $1$-Lipschitz.
+Together with $p\iota=\id_{\T}$, this proves the theorem.
+The same argument shows that every continuous left inverse of $\iota$
+is homotopic to $q$, and hence to $p$.
+\end{proof}
+
+\begin{corollary}\label{cor:ultra-locus}
+The maps $\iota:\T\to\UM$ and $p|_{\UM}$ are homotopy inverses, and the
+inclusion $\UM\hookrightarrow\C{U}$ is a homotopy equivalence.
+\end{corollary}
+\begin{proof}
+The spaces $U_t$ are ultrametric, so $\iota(\T)\subseteq\UM$, and
+$\Ult$ fixes $\UM$ pointwise. Composing a homotopy
+$\iota p\simeq\id_{\C{U}}$ with $\Ult$ and restricting it to $\UM$
+gives a homotopy in $\UM$ from $\iota p|_{\UM}$ to $\id_{\UM}$.
+Together with $p\iota=\id_{\T}$, this proves the first assertion. The
+second is part of Proposition~\ref{prop:ultra-deformation}.
+\end{proof}
+
+\section{Exact Lipschitz distances from rescaling}
+\label{sec:lipschitz}
+
+\subsection{The Lipschitz pseudodistance and the scaling obstruction}
+For $\lambda>0$, write $\lambda X$ for the space with metric
+$\lambda d_X$. Formula~\eqref{eq:gh} gives
+$\GH(\lambda X,\lambda Y)=\lambda\GH(X,Y)$. Thus
+\begin{equation}\label{eq:homothety}
+ H_\lambda:\C{X}\longrightarrow\C{\lambda X},\qquad
+ Y\longmapsto\lambda Y
+\end{equation}
+is a bijection multiplying distances by $\lambda$.
+
+For metric spaces or metric classes $M,N$, put
+\[
+ \dil(F)=\sup_{A\ne B}\frac{d_N(F(A),F(B))}{d_M(A,B)}.
+\]
+For clouds, both metrics in this formula are $\GH$. Following
+\cite{mikhailov-lipschitz}, we use the convention
+\begin{equation}\label{eq:lipschitz-distance}
+ \LG(M,N)=\inf_F\ln\max\{\dil(F),\dil(F^{-1})\},
+\end{equation}
+where $F$ ranges over bi-Lipschitz homeomorphisms $M\to N$, and the
+infimum is $+\infty$ if there are none. Such bijections and their
+inverses are automatically continuous in the sense of
+Section~\ref{sec:continuity}. All metric classes to which we apply this formula
+have more than one point, so $\dil(F)\dil(F^{-1})\ge1$.
+This is an extended pseudodistance: inverse maps give symmetry and
+composition gives the triangle inequality. Simultaneous rescaling of the
+two metrics leaves it unchanged:
+\begin{equation}\label{eq:L-simultaneous}
+ \LG(\lambda M,\lambda N)=\LG(M,N).
+\end{equation}
+
+There are two separate zero-distance identifications in this discussion.
+Inside each cloud we have already identified its members at zero GH
+distance. We do \emph{not} additionally identify distinct clouds at zero
+Lipschitz distance. Section~\ref{sec:logarithmic} will show that this
+second distinction matters even for clouds outside one another's scaling
+orbits.
+
+For a metric space or metric class $M$, define the essential-loop diameter by
+\begin{equation}\label{eq:systole}
+ s(M)=\inf\{\diam\gamma(S^1):\gamma:S^1\to M
+                \text{ is continuous and not null-homotopic}\},
+\end{equation}
+with value $+\infty$ if there is no such loop. The diameter is measured
+in $M$.
+
+\begin{lemma}[Scaling obstruction]\label{lem:scaling}
+If $0<s(M)<\infty$, then $\LG(M,\lambda M)=|\ln\lambda|$ for every
+$\lambda>0$.
+\end{lemma}
+\begin{proof}
+Rescaling gives $s(\lambda M)=\lambda s(M)$. A bi-Lipschitz bijection
+$F:M\to\lambda M$ preserves non-null-homotopic loops in both directions.
+Taking infima of image diameters gives
+\[
+ \lambda s(M)\le\dil(F)s(M),\qquad
+ s(M)\le\dil(F^{-1})\lambda s(M).
+\]
+Hence $\dil(F)\ge\lambda$ and $\dil(F^{-1})\ge\lambda^{-1}$.
+These inequalities give the lower bound in \eqref{eq:lipschitz-distance}.
+The identity on the underlying class attains it.
+\end{proof}
+
+\subsection{The exact essential-loop diameter and local null-homotopies}
+The homotopy equivalence established in Section~\ref{sec:homotopy}
+allows the metric obstruction to be computed exactly.
+
+\begin{proposition}\label{prop:exact-systole}
+The cloud of $U$ satisfies
+\begin{equation}\label{eq:systole-exact}
+ s(\C{U})=\frac14.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The loop $\iota:\T\to\C{U}$ is essential and its image has diameter
+$1/4$ by Theorem~\ref{thm:retract}. This gives the upper bound.
+
+Conversely, let $\gamma:S^1\to\C{U}$ be a non-null-homotopic loop.
+Since $p$ is a homotopy inverse of $\iota$ by
+Theorem~\ref{thm:homotopy}, the loop $p\gamma$ is not null-homotopic.
+It is therefore surjective onto $\T$: if it omitted a point, its image
+would lie in a contractible open arc. As $p$ is $1$-Lipschitz into
+$(\T,\rho)$,
+\[
+ \frac14=\diam_{\rho}\T
+ =\diam_{\rho}(p\gamma(S^1))
+ \le\diam_{\GH}\gamma(S^1).
+\]
+Taking the infimum over essential loops proves the reverse inequality.
+\end{proof}
+
+\begin{theorem}[Sharp uniform local null-homotopy radius]
+\label{thm:uniform-local}
+For every $Y\in\C{U}$, the inclusion of the open ball
+\begin{equation}\label{eq:local-ball}
+ U_{1/4}(Y)\hookrightarrow\C{U}
+\end{equation}
+is null-homotopic. The homotopy is not required to stay inside the ball.
+The radius $1/4$ is the largest radius for which this holds at every
+center.
+\end{theorem}
+\begin{proof}
+Let $j:U_{1/4}(Y)\hookrightarrow\C{U}$ be the inclusion. By
+Theorem~\ref{thm:homotopy}, $j\simeq\iota p j$.
+For $Z$ in this ball,
+\[
+ \rho(p(Z),p(Y))\le\GH(Z,Y)<\frac14.
+\]
+Thus $pj$ takes values in the circle with the antipodal point of $p(Y)$
+removed. This open arc is contractible, so $\iota p j$, and hence $j$,
+is null-homotopic.
+
+If $r>1/4$, the ball $U_r(U)$ contains the entire essential circle
+$\iota(\T)$. Its inclusion into the cloud cannot be null-homotopic,
+since restriction of such a null-homotopy to the circle would contract
+$\iota$. This proves sharpness.
+\end{proof}
+
+\subsection{The distance formula}
+\begin{theorem}\label{thm:lipschitz}
+For every $\lambda>0$,
+\begin{equation}\label{eq:lipschitz-main}
+ \LG\bigl(\C{U},\C{\lambda U}\bigr)=|\ln\lambda|.
+\end{equation}
+In particular, $\C{U}$ and $\C{2U}$ have Lipschitz distance $\ln2$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:scaling} to $M=\C{U}$ using
+Proposition~\ref{prop:exact-systole}. The map~\eqref{eq:homothety}
+identifies $\lambda M$ isometrically with $\C{\lambda U}$.
+\end{proof}
+
+\begin{corollary}\label{cor:scaling-line}
+For every $a,b>0$,
+\[
+ \LG\bigl(\C{aU},\C{bU}\bigr)=|\ln(b/a)|.
+\]
+Consequently $t\mapsto\C{e^tU}$ is an isometric copy of the real line
+in the collection of clouds equipped with $\LG$.
+\end{corollary}
+\begin{proof}
+Rescale both cloud metrics by $1/a$, use
+\eqref{eq:L-simultaneous}, and apply Theorem~\ref{thm:lipschitz}.
+\end{proof}
+
+The lower bound in Theorem~\ref{thm:lipschitz} applies to every
+bi-Lipschitz bijection between the clouds, not just to the natural
+rescaling map. In the next section we construct a different family of
+bijections, which changes the scaling orbit of a cloud while making the
+Lipschitz pseudodistance zero.
+
+\section{Distinct clouds at zero Lipschitz distance}
+\label{sec:logarithmic}
+
+\subsection{Sublinear changes of radial heights and separation of scaling orbits}
+Let $f:[0,\infty)\to[0,\infty)$ be a nondecreasing concave function
+such that $f(0)=0$ and $f(t)=o(t)$ as $t\to\infty$. Define the
+proper ultrametric space $V_f$ on $\N_0$ by setting the diagonal to zero
+and putting
+\begin{equation}\label{eq:log-model}
+ d_{V_f}(m,n)=\max\{m,n\}+f(\max\{m,n\})\qquad(m\ne n).
+\end{equation}
+Equivalently, $V_f$ is the radial space with positive heights
+$a_n=n+f(n)$, $n\ge1$. These heights are strictly increasing and
+unbounded. The original logarithmic model is the special case
+$f(t)=\ln(1+t)$; we denote this space by $V$.
+
+\begin{theorem}\label{thm:logarithmic}
+Suppose, in addition, that $f$ is unbounded. Then
+\begin{equation}\label{eq:log-zero}
+ \C{U}\ne\C{V_f},\qquad \LG(\C{U},\C{V_f})=0.
+\end{equation}
+More strongly, for every $\lambda>0$,
+\begin{equation}\label{eq:log-separation}
+ \GH(V_f,\lambda U)=\infty,\qquad \C{V_f}\ne\C{\lambda U},
+\end{equation}
+whereas
+\begin{equation}\label{eq:log-positive}
+ \LG(\C{U},\C{\lambda V_f})=|\ln\lambda|.
+\end{equation}
+For every $\lambda>0$, there are no metric space $X$ and positive
+numbers $a,b$ such that
+\begin{equation}\label{eq:forbidden-copies}
+ aX\in\C{U},\qquad bX\in\C{\lambda V_f}.
+\end{equation}
+In particular, the logarithmic model gives a pair $\C{U},\C{2V}$
+with finite positive Lipschitz distance $\ln2$ which cannot contain
+scaled copies of one common space.
+\end{theorem}
+
+We first separate the scaling orbits, then prove a more general
+zero-distance result for the cloud of an arbitrary ultrametric space.
+
+\begin{proposition}\label{prop:no-scaling}
+If $f$ is unbounded, then for every $\lambda>0$,
+$\GH(V_f,\lambda U)=\infty$.
+\end{proposition}
+\begin{proof}
+By homogeneity, finite distance would imply $\lambda^{-1}V_f\in\C{U}$.
+This is the radial space with increasing positive heights $a_n/\lambda$,
+so Lemma~\ref{lem:radial-cloud} gives $a_n=\lambda n+O(1)$. But
+\begin{equation}\label{eq:height-obstruction}
+ a_n-\lambda n=(1-\lambda)n+f(n)
+\end{equation}
+is unbounded: for $\lambda\ne1$ this follows from $f(n)=o(n)$, and
+for $\lambda=1$ it follows from the unboundedness and monotonicity of
+$f$. This is a contradiction.
+\end{proof}
+
+In particular, $\GH(U,V_f)=\infty$ when $f$ is unbounded. This concerns
+the identities of clouds in the zero-GH quotient, not whether they
+are isometric as abstract metric classes.
+
+\subsection{Finite ultrametric defect}
+For any metric space $Y$, use the subdominant pseudoultrametric $u_Y$
+from \eqref{eq:ultrametrization} and define
+\begin{equation}\label{eq:Delta}
+ \Delta(Y)=\sup_{y,y'\in Y}\bigl(d_Y(y,y')-u_Y(y,y')\bigr)
+ \in[0,\infty].
+\end{equation}
+
+\begin{lemma}[Stability of the defect]\label{lem:defect-stability}
+Let $Q$ be a correspondence between metric spaces $Y$ and $Z$ with
+$\dis Q\le\delta<\infty$. Then
+\[
+ \Delta(Y)\le\Delta(Z)+2\delta,\qquad
+ \Delta(Z)\le\Delta(Y)+2\delta.
+\]
+In particular, if either defect is finite, then both are finite and
+\begin{equation}\label{eq:defect-stability}
+ |\Delta(Y)-\Delta(Z)|\le2\delta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $(y,z),(y',z')\in Q$, the distortion bound and
+\eqref{eq:ultra-stability} give
+\[
+ \bigl|(d_Y-u_Y)(y,y')-(d_Z-u_Z)(z,z')\bigr|\le2\delta.
+\]
+Since $Q$ projects onto both factors, taking suprema in both directions
+proves the asserted inequalities, including when a defect is infinite.
+\end{proof}
+
+It follows that finiteness of the defect is invariant under finite GH
+distance, that $\Delta$ is well defined on zero-GH classes, and that
+$|\Delta(Y)-\Delta(Z)|\le4\GH(Y,Z)$ whenever both defects are finite.
+Let $\mathcal E$ denote the locus of zero-GH classes with finite defect.
+Every cloud containing an ultrametric space lies in $\mathcal E$.
+Conversely, if $\Delta(Y)<\infty$, the correspondence induced by the
+quotient map $Y\to\Ult(Y)$ gives
+\[
+ \GH(Y,\Ult(Y))\le\tfrac12\Delta(Y).
+\]
+Thus $\mathcal E$ is exactly the union of clouds containing an
+ultrametric space.
+
+\subsection{An invertible change of ultrametric levels}
+The next lemma is stated on metric representatives.
+
+\begin{lemma}[Changing levels while preserving the defect]
+\label{lem:level-change}
+Let $d$ be a metric on $Y$, let $u=u_Y$, and suppose
+$D=\sup(d-u)<\infty$. If $g:[0,\infty)\to[0,\infty)$ is an increasing
+homeomorphism equal to the identity on $[0,D]$, then
+\begin{equation}\label{eq:level-change}
+ \widehat d(x,y)=d(x,y)-u(x,y)+g(u(x,y))
+\end{equation}
+is a metric. Its subdominant pseudoultrametric is $g\circ u$ and
+\begin{equation}\label{eq:defect-invariant}
+ \Delta(Y,\widehat d)=\Delta(Y,d)=D.
+\end{equation}
+Applying the same construction with $g^{-1}$ recovers $d$.
+\end{lemma}
+\begin{proof}
+The function $\widehat d$ is symmetric and zero on the diagonal. For
+$x\ne y$, if $u(x,y)>0$, then $g(u(x,y))>0$; otherwise
+$\widehat d(x,y)=d(x,y)>0$.
+
+For three distinct points, the three $u$-values can be listed as
+$a,b,b$ with $a\le b$. Write the corresponding $d$-values as
+\[
+ a+\alpha,\qquad b+\beta,\qquad b+\gamma,
+ \qquad 0\le\alpha,\beta,\gamma\le D.
+\]
+The new distances are $g(a)+\alpha$, $g(b)+\beta$, and $g(b)+\gamma$.
+Two of the triangle inequalities reduce to
+$|\beta-\gamma|\le g(a)+\alpha$. Indeed, the original triangle
+inequality and the bound on the defect give
+\[
+ |\beta-\gamma|\le\min\{a+\alpha,D\}\le g(a)+\alpha.
+\]
+The last inequality holds because $g(a)=a$ for $a\le D$ and
+$g(a)>D$ for $a>D$. The remaining triangle inequality is
+\[
+ g(a)+\alpha\le2g(b)+\beta+\gamma.
+\]
+If $b\le D$, nothing has changed. If $b>D$, then
+$2g(b)-g(a)\ge g(b)>D\ge\alpha$. Thus $\widehat d$ is a metric.
+
+To compute its subdominant pseudoultrametric, fix a nonempty proper
+subset $A\subset Y$ and put $m=\sigma_d(A)$. For all $p\in A$ and
+$q\notin A$, the cut formula \eqref{eq:ultra-cuts} gives
+$m\le u(p,q)\le d(p,q)$. Therefore $\widehat d(p,q)\ge g(m)$,
+and hence $\sigma_{\widehat d}(A)\ge g(m)$.
+By the definition of the infimum, there are cross-cut pairs
+$(p_k,q_k)$ with $d(p_k,q_k)\le m+1/k$. For these pairs,
+\[
+ m\le u(p_k,q_k)\le d(p_k,q_k)\le m+1/k,
+ \qquad 0\le(d-u)(p_k,q_k)\le1/k.
+\]
+Consequently $u(p_k,q_k)\to m$ and $(d-u)(p_k,q_k)\to0$.
+By continuity of $g$, we have $\widehat d(p_k,q_k)\to g(m)$,
+which proves the reverse inequality. Thus
+\[
+ \sigma_{\widehat d}(A)=g(\sigma_d(A)).
+\]
+Taking suprema over cuts separating distinct points and using
+continuity and monotonicity of $g$ gives $u_{\widehat d}=g\circ u$
+by \eqref{eq:ultra-cuts}; the equality on the diagonal is immediate.
+Hence $\widehat d-u_{\widehat d}=d-u$ pointwise, proving
+\eqref{eq:defect-invariant}. Finally, $g^{-1}$ also fixes $[0,D]$,
+and $\widehat d-u_{\widehat d}+g^{-1}(u_{\widehat d})=d$.
+\end{proof}
+
+\subsection{Uniform Lipschitz estimates for level changes}
+For a representative of a class in $\mathcal E$, put
+\begin{equation}\label{eq:ellY}
+ \ell_Y(y,y')=\pos{u_Y(y,y')-\Delta(Y)}.
+\end{equation}
+For a function $\varphi:[0,\infty)\to\R$, consider the transformation
+\begin{equation}\label{eq:Tphi}
+ T_\varphi(Y)=(Y,d_Y+\varphi\circ \ell_Y).
+\end{equation}
+
+\begin{lemma}[Lipschitz estimate for level changes]\label{lem:general-level-Lip}
+Let $\varphi:[0,\infty)\to\R$ be $L$-Lipschitz. Assume that
+$d_Y+\varphi\circ \ell_Y$ is a metric for every representative of a class
+in $\mathcal E$. Then $T_\varphi$ descends to a well-defined map from
+$\mathcal E$ to the zero-GH quotient, and
+\begin{equation}\label{eq:Tphi-Lip}
+ \GH(T_\varphi(Y),T_\varphi(Z))\le(1+3L)\GH(Y,Z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $Q$ be a correspondence between $Y$ and $Z$ with
+$\dis Q\le\delta<\infty$. For $(y,z),(y',z')\in Q$, the positive-part
+function is $1$-Lipschitz, so Lemmas~\ref{lem:ultra} and
+\ref{lem:defect-stability} give
+\begin{align*}
+ |\ell_Y(y,y')-\ell_Z(z,z')|
+ &\le |u_Y(y,y')-u_Z(z,z')|+|\Delta(Y)-\Delta(Z)|\\
+ &\le3\delta.
+\end{align*}
+Writing $\widehat d_Y=d_Y+\varphi\circ \ell_Y$ and similarly for $Z$,
+we obtain
+\begin{align*}
+ |\widehat d_Y(y,y')-\widehat d_Z(z,z')|
+ &\le |d_Y(y,y')-d_Z(z,z')|\\
+ &\quad+|\varphi(\ell_Y(y,y'))-\varphi(\ell_Z(z,z'))|\\
+ &\le(1+3L)\delta.
+\end{align*}
+Thus the distortion of the same correspondence for the transformed
+metrics is at most $(1+3L)\delta$. Taking infima proves
+\eqref{eq:Tphi-Lip} (the case $\GH(Y,Z)=\infty$ is immediate).
+In particular, zero GH distance is preserved, so the map is
+well defined on the quotient.
+\end{proof}
+
+A convenient condition guaranteeing that \eqref{eq:Tphi} defines a
+metric and preserves the defect is that
+\[
+ h(t)=t+\varphi(t)
+\]
+be an increasing homeomorphism of $[0,\infty)$ onto itself. Indeed,
+for $D=\Delta(Y)$ put
+\begin{equation}\label{eq:gDphi}
+ g_D(s)=s+\varphi(\pos{s-D})=
+ \begin{cases}
+ s,&0\le s\le D,\\
+ D+h(s-D),&s>D.
+ \end{cases}
+\end{equation}
+Then $g_D$ satisfies Lemma~\ref{lem:level-change}, and
+$d_Y+\varphi\circ \ell_Y=d_Y-u_Y+g_D\circ u_Y$.
+For instance, the homeomorphism condition holds if $\varphi(0)=0$
+and $\varphi$ is Lipschitz with constant $L<1$, since for $s>t$,
+$h(s)-h(t)\ge(1-L)(s-t)$, and hence $h$ is strictly increasing and
+unbounded. It also holds whenever $\varphi$ is nondecreasing,
+Lipschitz, and $\varphi(0)=0$, with no restriction on $L$.
+
+\begin{proposition}[Invertible Lipschitz level changes]\label{prop:FN-bilipschitz}
+Let $\varphi:[0,\infty)\to\R$ be nondecreasing and $L$-Lipschitz,
+with $\varphi(0)=0$. Set $h(t)=t+\varphi(t)$. Then $T_\varphi$ is a
+bijection of $\mathcal E$ preserving the defect, with inverse given
+for every $X\in\mathcal E$ by
+\begin{equation}\label{eq:FN-inverse}
+ T_\varphi^{-1}(X)=(X,d_X-\varphi\circ h^{-1}\circ \ell_X).
+\end{equation}
+Moreover, for all $Y,Z\in\mathcal E$,
+\begin{align}
+ \GH(T_\varphi(Y),T_\varphi(Z))
+ &\le(1+3L)\GH(Y,Z),\label{eq:FN-Lip}\\
+ \GH(T_\varphi^{-1}(Y),T_\varphi^{-1}(Z))
+ &\le\left(1+\frac{3L}{1+L}\right)\GH(Y,Z).
+ \label{eq:FN-inverse-Lip}
+\end{align}
+In particular, for every $X\in\mathcal E$, the transformation restricts
+to a bi-Lipschitz bijection
+$T_\varphi:\C{X}\to\C{T_\varphi(X)}$ of full clouds.
+\end{proposition}
+\begin{proof}
+For $s>t$, monotonicity of $\varphi$ gives
+\[
+ h(s)-h(t)=s-t+\varphi(s)-\varphi(t)\ge s-t>0.
+\]
+Since $h$ is continuous, $h(0)=0$, and $h(t)\ge t$, it is an
+increasing homeomorphism of $[0,\infty)$ onto itself. By
+Lemma~\ref{lem:level-change} applied to \eqref{eq:gDphi}, the
+transformation preserves the defect and is invertible on metric
+representatives. Its forward estimate \eqref{eq:FN-Lip} follows
+from Lemma~\ref{lem:general-level-Lip}.
+
+Fix a metric representative $X$ and write $\widehat X=T_\varphi(X)$
+and $D=\Delta(X)=\Delta(\widehat X)$. The underlying set has not
+changed. Lemma~\ref{lem:level-change} gives
+\[
+ u_{\widehat X}=u_X+\varphi\circ \ell_X.
+\]
+For any pair of points, if $u_X\le D$, then $\ell_X=\ell_{\widehat X}=0$.
+If $u_X>D$, then $\ell_X=u_X-D$ and
+$\ell_{\widehat X}=u_{\widehat X}-D=\ell_X+\varphi(\ell_X)$, since
+$\varphi\ge0$. Therefore, pointwise,
+\begin{equation}\label{eq:ell-transform}
+ \ell_{\widehat X}=h\circ \ell_X,\qquad \ell_X=h^{-1}\circ \ell_{\widehat X}.
+\end{equation}
+Substituting this identity into $d_{\widehat X}=d_X+\varphi\circ \ell_X$
+gives
+\[
+ d_X=d_{\widehat X}-\varphi\circ h^{-1}\circ \ell_{\widehat X}.
+\]
+For any defect value $D$, the inverse of \eqref{eq:gDphi} is
+\[
+ g_D^{-1}(s)=s-\varphi\bigl(h^{-1}(\pos{s-D})\bigr),
+\]
+which fixes $[0,D]$. Lemma~\ref{lem:level-change}, applied with the
+actual defect of an arbitrary input representative, thus guarantees
+that the inverse formula \eqref{eq:FN-inverse} defines a metric,
+preserves the defect, and is a two-sided inverse.
+
+To estimate the inverse, first note that $h^{-1}$ is $1$-Lipschitz:
+$|h(s)-h(t)|\ge|s-t|$ for all $s,t\ge0$. In fact the correction
+$\psi=\varphi\circ h^{-1}$ admits the sharper bound
+\begin{equation}\label{eq:psi-bound}
+ \dil(\psi)\le\frac{L}{1+L}.
+\end{equation}
+Indeed, for $a>b\ge0$, put $s=h^{-1}(a)$, $t=h^{-1}(b)$, so $s>t$.
+With $q=(\varphi(s)-\varphi(t))/(s-t)\in[0,L]$, we have
+\[
+ \frac{\psi(a)-\psi(b)}{a-b}
+ =\frac{\varphi(s)-\varphi(t)}{s-t+\varphi(s)-\varphi(t)}
+ =\frac{q}{1+q}\le\frac{L}{1+L}.
+\]
+The function $\psi$ is nondecreasing, so the same bound holds for the
+absolute difference quotient. Applying Lemma~\ref{lem:general-level-Lip}
+to $-\psi$ proves \eqref{eq:FN-inverse-Lip}.
+
+Both estimates include zero GH distance, so both constructions descend
+to the quotient, where they remain inverse to one another. Finally,
+for $Y\in\C{X}$ the forward estimate implies
+$T_\varphi(Y)\in\C{T_\varphi(X)}$. Conversely, if
+$Z\in\C{T_\varphi(X)}$, then $Z\in\mathcal E$ and the inverse estimate
+implies $T_\varphi^{-1}(Z)\in\C{X}$. This proves surjectivity onto the
+entire target cloud.
+\end{proof}
+
+
+\subsection{Zero Lipschitz distance under sublinear concave changes}
+\begin{theorem}[Sublinear concave changes of ultrametric clouds]
+\label{thm:concave-zero}
+Let $W=(W,d_W)$ be any nonempty ultrametric space and let
+$f:[0,\infty)\to[0,\infty)$ be nondecreasing and concave, with
+$f(0)=0$ and $f(t)=o(t)$ as $t\to\infty$. Define
+\[
+ W_f=(W,d_W+f\circ d_W).
+\]
+Then $W_f$ is ultrametric and
+\[
+ \LG(\C{W},\C{W_f})=0.
+\]
+More precisely, there exist bi-Lipschitz bijections between the full
+clouds whose forward and inverse Lipschitz constants tend to one.
+\end{theorem}
+\begin{proof}
+Since $t\mapsto t+f(t)$ is strictly increasing and vanishes at zero,
+it preserves the ultrametric inequality and positivity, so $W_f$ is
+ultrametric.
+
+For an integer $N\ge1$, define
+\begin{equation}\label{eq:fN}
+ f_N(t)=f(N+t)-f(N),\qquad t\ge0.
+\end{equation}
+This function is nondecreasing and vanishes at zero. Concavity implies
+that secant slopes decrease as their endpoints move to the right.
+In particular, for $0\le s<t$,
+\[
+ 0\le\frac{f_N(t)-f_N(s)}{t-s}
+ =\frac{f(N+t)-f(N+s)}{t-s}
+ \le\frac{f(N)-f(0)}{N}=\frac{f(N)}{N}.
+\]
+Consequently, writing $L_N=\dil(f_N)$, we have
+\begin{equation}\label{eq:fN-Lip}
+ L_N\le\frac{f(N)}{N}\longrightarrow0.
+\end{equation}
+No continuity of $f$ at zero is needed here: each shifted function
+$f_N$ is Lipschitz by this estimate.
+
+Apply Proposition~\ref{prop:FN-bilipschitz} with $\varphi=f_N$.
+Explicitly, the resulting transformation is
+\begin{equation}\label{eq:FN}
+ F_N(Y)=(Y,d_Y+f_N\circ \ell_Y),
+\end{equation}
+which is the level change of Lemma~\ref{lem:level-change} for
+\begin{equation}\label{eq:gDN}
+ g_{D,N}(s)=s+f_N(\pos{s-D}),\qquad D=\Delta(Y).
+\end{equation}
+Its inverse is given by \eqref{eq:FN-inverse} with
+$h_N(t)=t+f_N(t)$, namely
+\[
+ F_N^{-1}(Z)=(Z,d_Z-f_N\circ h_N^{-1}\circ \ell_Z).
+\]
+In particular, $F_N$ maps full clouds bijectively onto full clouds.
+The Lipschitz constants of these restrictions and their inverses are
+bounded, respectively, by
+\[
+ 1+3L_N,\qquad 1+\frac{3L_N}{1+L_N}.
+\]
+Both bounds tend to one.
+
+It remains to verify that the target cloud is $\C{W_f}$ for every
+$N$. Concavity and $f(0)=0$ imply subadditivity: for $s,t\ge0$ with
+$s+t>0$,
+\[
+ f(s)\ge\frac{s}{s+t}f(s+t),\qquad
+ f(t)\ge\frac{t}{s+t}f(s+t),
+\]
+so $f(s+t)\le f(s)+f(t)$. Together with monotonicity, this gives
+\begin{equation}\label{eq:fN-bounded-error}
+ 0\le f(t)-f_N(t)=f(t)+f(N)-f(N+t)\le f(N).
+\end{equation}
+Because $W$ is ultrametric, $u_W=d_W$ and $\Delta(W)=0$, so
+$F_N(W)=(W,d_W+f_N\circ d_W)$. By \eqref{eq:fN-bounded-error}, the
+identity correspondence on $W$ has distortion at most $f(N)$ when
+these distances are compared with those of $W_f$. Hence
+\begin{equation}\label{eq:VN-cloud}
+ \GH(F_N(W),W_f)\le\tfrac12 f(N)<\infty,
+ \qquad \C{F_N(W)}=\C{W_f}.
+\end{equation}
+Thus each $F_N$ restricts to a bi-Lipschitz bijection
+$\C{W}\to\C{W_f}$ with both constants at most $1+3L_N$.
+The clouds have more than one point: for example,
+$W\times[0,1]$ with the sum metric lies at finite GH distance from $W$
+but is not ultrametric and therefore is not at zero GH distance from
+$W$. The definition \eqref{eq:lipschitz-distance} now yields
+\[
+ 0\le\LG(\C{W},\C{W_f})\le\ln(1+3L_N)\longrightarrow0.
+\]
+The maximum of the two Lipschitz constants is at least one, and the
+product is at least one; hence each constant tends to one as well.
+\end{proof}
+
+\begin{proposition}\label{prop:log-zero}
+For the radial space $V_f$ defined by \eqref{eq:log-model},
+$\LG(\C{U},\C{V_f})=0$. If $f$ is unbounded, the clouds are distinct.
+\end{proposition}
+\begin{proof}
+Apply Theorem~\ref{thm:concave-zero} with $W=U$, noting that
+$V_f=(U,d_U+f\circ d_U)$. Distinctness for unbounded $f$ follows
+from Proposition~\ref{prop:no-scaling}.
+\end{proof}
+
+For $f(t)=\ln(1+t)$, formula \eqref{eq:fN} gives
+$f_N(t)=\ln(1+t/(N+1))$. Thus the logarithmic construction is recovered
+with an inessential shift of the index. Other choices include
+$f(t)=t^\alpha$ for $0<\alpha<1$. In all cases the target cloud is
+fixed as the bi-Lipschitz constants tend to one; no uniform bound on
+$\GH(F_N(W),W_f)$ is required.
+
+\subsection{Positive distance without a common scaled representative}
+\begin{proof}[Proof of Theorem~\ref{thm:logarithmic}]
+Propositions~\ref{prop:no-scaling} and \ref{prop:log-zero} prove
+\eqref{eq:log-zero} and \eqref{eq:log-separation}.
+By \eqref{eq:homothety} and \eqref{eq:L-simultaneous},
+\[
+ \LG(\C{\lambda U},\C{\lambda V_f})
+ =\LG(\C{U},\C{V_f})=0.
+\]
+The triangle inequality in both directions and
+Theorem~\ref{thm:lipschitz} give
+\[
+ \LG(\C{U},\C{\lambda V_f})
+ =\LG(\C{U},\C{\lambda U})=|\ln\lambda|.
+\]
+Finally, suppose \eqref{eq:forbidden-copies} holds. Since
+$\C{aX}=\C{U}$ and $\C{bX}=\C{\lambda V_f}$, scaling clouds gives
+\[
+ \C{(b/a)U}=\C{bX}=\C{\lambda V_f},
+ \qquad \C{(b/(a\lambda))U}=\C{V_f}.
+\]
+This contradicts Proposition~\ref{prop:no-scaling}. Taking
+$f(t)=\ln(1+t)$ and $\lambda=2$ gives the stated example.
+\end{proof}
+
+\begin{corollary}\label{cor:V-type}
+The cloud $\C{V_f}$ is bi-Lipschitz homeomorphic to $\C{U}$ and has the
+homotopy type of $S^1$. If $f$ is unbounded, their scaling orbits are
+disjoint:
+\[
+ \{\C{aU}:a>0\}\cap\{\C{bV_f}:b>0\}=\varnothing.
+\]
+\end{corollary}
+\begin{proof}
+Any fixed $F_N$ from Theorem~\ref{thm:concave-zero} gives the
+bi-Lipschitz homeomorphism. The homotopy statement follows from
+Theorem~\ref{thm:homotopy}. If $f$ is unbounded, equality of clouds
+from the displayed orbits would give $\GH(V_f,(a/b)U)<\infty$,
+contrary to Proposition~\ref{prop:no-scaling}.
+\end{proof}
+
+\begin{remark}
+Zero Lipschitz distance gives bi-Lipschitz bijections with constants
+arbitrarily close to one. It neither identifies clouds in the GH
+partition nor proves that they are isometric as abstract metric classes.
+\end{remark}
+
+\section*{Acknowledgements}
+The authors acknowledge the foundational work of S.~A.~Bogaty and
+A.~A.~Tuzhilin on Gromov--Hausdorff clouds and topological proper
+classes, and of S.~I.~Borzov, A.~O.~Ivanov, and A.~A.~Tuzhilin on
+the set-filtered approach to Gromov--Hausdorff geometry. These works
+provide the framework for the continuity conventions used here.
+
+\section*{AI usage statement}
+OpenAI ChatGPT was used to assist with developing and checking
+mathematical arguments, drafting and reorganizing the exposition,
+checking references, and preparing the \LaTeX{} source of this
+manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{bogaty-tuzhilin}
+S.~A.~Bogaty and A.~A.~Tuzhilin,
+\emph{Gromov--Hausdorff class: its completeness and cloud geometry},
+preprint (2021),
+\href{https://arxiv.org/abs/2110.06101}{arXiv:2110.06101}.
+
+\bibitem{topological-classes}
+S.~I.~Borzov, A.~O.~Ivanov, and A.~A.~Tuzhilin,
+\emph{Extendability of metric segments in Gromov--Hausdorff distance},
+preprint (2020),
+\href{https://arxiv.org/abs/2009.00458}{arXiv:2009.00458}.
+
+
+\bibitem{clouds}
+S.~I.~Bogataya, S.~A.~Bogatyy, V.~V.~Redkozubov, and A.~A.~Tuzhilin,
+\emph{Clouds in Gromov--Hausdorff class: their completeness and centers},
+Topology and its Applications \textbf{329} (2023), Article 108374.
+\href{https://doi.org/10.1016/j.topol.2022.108374}{doi:10.1016/j.topol.2022.108374}.
+Preprint: \href{https://arxiv.org/abs/2202.07337}{arXiv:2202.07337}.
+
+\bibitem{bbi}
+D.~Burago, Yu.~Burago, and S.~Ivanov,
+\emph{A Course in Metric Geometry}, Graduate Studies in Mathematics,
+vol.~33, American Mathematical Society, Providence, RI, 2001.
+
+\bibitem{mikhailov-ultrametric}
+I.~N.~Mikhailov,
+\emph{Ultrametric spaces and clouds}, preprint (2025),
+\href{https://arxiv.org/abs/2501.19346}{arXiv:2501.19346}.
+
+\bibitem{mikhailov-lipschitz}
+I.~N.~Mikhailov,
+\emph{Lipschitz distance between clouds}, preprint (2025),
+\href{https://arxiv.org/abs/2510.22696v1}{arXiv:2510.22696v1}.
+
+\bibitem{nesterov}
+B.~A.~Nesterov,
+\emph{On the Gromov--Hausdorff distance between the cloud of bounded
+metric spaces and a cloud with nontrivial stabilizer},
+Chebyshevskii Sbornik \textbf{26} (2025), no.~2, 186--197 (in Russian).
+\href{https://doi.org/10.22405/2226-8383-2025-26-2-186-197}{doi:10.22405/2226-8383-2025-26-2-186-197}.
+English preprint: \href{https://arxiv.org/abs/2505.23563}{arXiv:2505.23563}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,700 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,mathtools,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dens}{\operatorname{dens}}
+\newcommand{\GH}{\mathcal{GH}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\alephzero}{\aleph_0}
+
+\setlist[enumerate]{label=(\alph*),leftmargin=*}
+
+\title{\textbf{Problem Set Lectures 1 and 2}\\[2pt]
+  \large Mini-course: Introduction and basic properties of the
+  Gromov--Hausdorff distance\\
+  (after A.\,O.~Ivanov)\\[2pt]
+\normalsize 30 problems: 15 for Lecture 1 and 15 for Lecture 2}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Notation and conventions}
+
+A metric space is denoted by a capital letter, and the distance
+between its points
+$x,y$ is written $|xy|$. The diameter is
+$\diam X=\sup_{x,y\in X}|xy|$. The space $\Delta_1$ is a single point, and
+$\Delta_n$ is the $n$-point simplex: a set with $n$ elements in which all
+non-zero distances equal $1$. For $\lambda>0$, the space $\lambda X$ is obtained
+from $X$ by multiplying all distances by $\lambda$ (and $0X=\Delta_1$ for
+bounded $X$). We write $\mathcal{R}(X,Y)$ for the set of all correspondences
+(relations whose two projections are surjective) and $\dist R$ for
+the distortion
+of a relation $R$, so that
+\[
+  d_{GH}(X,Y)=\frac{1}{2}\inf\{\dist R : R\in\mathcal{R}(X,Y)\}.
+\]
+Numbered references such as ``Proposition 1.3'' or ``Corollary 2.9''
+point to the
+lecture notes for Lectures 1 and 2. (In the notes the environments are typeset
+  under the names \emph{Proposition} for propositions and \emph{Corollary} for
+corollaries.)
+
+\bigskip
+\hrule
+\bigskip
+
+\section{Lecture 1: Hausdorff and Gromov--Hausdorff distances}
+
+\subsection*{A.~Metrics and generalized metrics}
+
+\noindent\textbf{Problem 1.1.} On $X=\R$ decide, for each of the following
+functions, the most specific type it defines among a distance, a generalized
+pseudometric, a generalized metric, and a metric (Definition 1.1) ---
+and justify
+the answer.
+\begin{enumerate}
+  \item $\rho(x,y)=|x-y|$;
+  \item $\rho(x,y)=|x^2-y^2|$;
+  \item $\rho(x,y)=|x-y|^2$;
+  \item $\rho(x,y)=\dfrac{|x-y|}{1+|x-y|}$.
+\end{enumerate}
+Then read off an example of a distance that is not a generalized
+pseudometric, and
+an example of a generalized pseudometric that is not a generalized metric.
+
+\medskip
+\noindent\textbf{Problem 1.2.} Prove that the following three
+quantities coincide
+for non-empty subsets $A,B$ of a metric space $X$:
+\begin{gather*}
+  d_H(A,B) =\max\Bigl\{\sup_{a\in A}|aB|,\ \sup_{b\in B}|Ab|\Bigr\}=\\
+  =\inf\{r>0 : A\subset U_r(B),\ B\subset U_r(A)\}
+  =\inf\{s\ge 0 : A\subset B_s(B),\ B\subset B_s(A)\},
+\end{gather*}
+where $U_r(A)=\{x : |xA|<r\}$ and $B_s(A)=\{x : |xA|\le s\}$
+(Proposition 1.3).
+
+\medskip
+\noindent\textbf{Problem 1.3.} Compute $d_H(A,B)$ in each case and indicate a
+pair of points realizing the supremum.
+\begin{enumerate}
+  \item In $\R$: $A=[0,1]\cup[2,3]$ and $B=[0,3]$.
+  \item In $\R^2$ (Euclidean metric): $A$ the closed unit disk and $B$ the unit
+    circle.
+  \item In $\R$: $A=\{0,1,5\}$ and $B=\{2,3\}$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Problem 1.4.}
+\begin{enumerate}
+  \item Prove that $d_H(A,B)=0$ if and only if the closures $\overline{A}$ and
+    $\overline{B}$ coincide (Corollary 1.7).
+  \item Deduce that $d_H$ is a (generalized) metric on the family of non-empty
+    closed subsets of $X$ (Proposition 1.6), but only a generalized
+    pseudometric on
+    the family of all non-empty subsets.
+  \item Exhibit two distinct subsets of $\R$ with $d_H(A,B)=0$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Problem 1.5.} Prove the inclusion
+$U_r(U_s(A))\subset U_{r+s}(A)$ for all $r,s>0$ (Lemma 1.5) and use it to
+establish the triangle inequality for the Hausdorff distance on the non-empty
+subsets of a metric space (Proposition 1.4).
+
+\subsection*{C.~Correspondences and distortion}
+
+\noindent\textbf{Problem 1.6.}
+\begin{enumerate}
+  \item Compute $\dist R$ for $X=\{0,1\}$, $Y=\{0,2\}$ (as subspaces
+    of $\R$) and
+    $R=\{(0,0),(1,2)\}$.
+  \item Prove that if $\tau\subset\sigma$ then $\dist\tau\le\dist\sigma$
+    (Proposition 1.12).
+  \item Prove that $\dist(\tau\circ\sigma)\le\dist\sigma+\dist\tau$ whenever the
+    composition is non-empty (Proposition 1.13), and give an example
+    in which the
+    inequality is strict.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Problem 1.7.} Prove that two non-empty metric spaces
+$X$ and $Y$
+are isometric if and only if there exists a correspondence
+$R\in\mathcal{R}(X,Y)$ with $\dist R=0$ (Proposition 1.14).
+
+\medskip
+\noindent\textbf{Problem 1.8.}
+\begin{enumerate}
+  \item Let $X,Y$ be realized as subsets $X',Y'$ of a metric space $Z$ with
+    $d_H(X',Y')<h$. Prove that
+    \[
+      R=\{(x,y)\in X'\times Y' : |xy|<h\}
+    \]
+    is a correspondence and that $\dist R\le 2h$. Deduce the inequality
+    $\tfrac12\inf\{\dist R : R\in\mathcal{R}(X,Y)\}\le d_{GH}(X,Y)$ (one half of
+    Theorem 1.15).
+  \item Compute $d_{GH}(X,Y)$ for the two-point spaces $X=\{0,a\}$ and
+    $Y=\{0,b\}$ $(a,b>0)$, and exhibit an optimal correspondence.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Problem 1.9.} Prove the following parts of Proposition 1.16.
+\begin{enumerate}
+  \item $2d_{GH}(\Delta_1,X)=\diam X$.
+  \item $2d_{GH}(X,Y)\le\max\{\diam X,\diam Y\}$, and give an example where
+    equality holds.
+  \item If $\diam X<\infty$ then $|\diam X-\diam Y|\le 2d_{GH}(X,Y)$,
+    and give an
+    example where equality holds.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Problem 1.10.} Prove the remaining parts of Proposition 1.16.
+\begin{enumerate}
+  \item $2d_{GH}(\lambda X,\mu X)=|\lambda-\mu|\cdot\diam X$ for all
+    $\lambda,\mu\ge 0$ and $\diam X<\infty$.
+  \item $d_{GH}(\lambda X,\lambda Y)=\lambda\, d_{GH}(X,Y)$ for all $\lambda>0$.
+  \item Deduce that for a bounded $X$ the curve $\gamma(t)=tX$ is a shortest
+    (geodesic) curve in $\GH$ between any two of its points.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Problem 1.11.}
+\begin{enumerate}
+  \item Prove the triangle inequality for $d_{GH}$ on $\GH$ using the
+    composition
+    of correspondences, so that $d_{GH}$ is a generalized pseudometric
+    (Theorem 1.17).
+  \item Show that $d_{GH}$ is not a metric on $\GH$: give two
+    non-isometric spaces
+    with $d_{GH}(X,Y)=0$.
+  \item Show that $d_{GH}(\Q,\R)=0$ (with the usual metric induced from $\R$).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Problem 1.12.} Show that
+$d_{GH}(\Delta_n,\Delta_m)=\tfrac12$ for all distinct cardinals $n\ne m$, and
+deduce that the class $\GH$ is not separable (Theorem 1.19).
+
+\medskip
+\noindent\textbf{Problem 1.13.} Let $X_1,X_2,\dots$ be metric spaces and let
+$R_n\in\mathcal{R}(X_n,X_{n+1})$ satisfy $\dist R_n<2^{-n}$ for all $n$.
+\begin{enumerate}
+  \item A \emph{thread} is a sequence
+    $(x_1,x_2,\dots)\in\prod_n X_n$ with $(x_n,x_{n+1})\in R_n$ for
+    all $n$. Prove
+    that for two threads $\nu=(x_n)$, $\nu'=(x_n')$ the sequence $|x_nx_n'|$ is
+    Cauchy, with the estimate
+    \[
+      \bigl||x_nx_n'|-|x_mx_m'|\bigr|<2^{-(n-1)}\qquad\text{for } m\ge n.
+    \]
+  \item Prove that $(\nu,\nu')\mapsto\lim_n|x_nx_n'|$ is a
+    pseudometric on the set
+    of threads. Factoring by the relation ``distance $=0$'' yields a
+    metric space
+    $X$. Explain why the relations $R_n'=\{([\nu],x_n)\}$ are correspondences
+    between $X$ and $X_n$ with $\dist R_n'\le 2^{-(n-1)}$, and conclude that
+    $X_n\to X$ in $\GH$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Problem 1.14.} Fix two spaces $X,Y$ and a correspondence
+$R\in\mathcal{R}(X,Y)$. For $t\in[0,1]$ define on the set $R$
+\[
+  d_t\bigl((x,y),(x',y')\bigr)=(1-t)|xx'|_X+t\,|yy'|_Y .
+\]
+\begin{enumerate}
+  \item Prove that $d_t$ is a metric on $R$ if $0<t<1$, while $d_0$
+    and $d_1$ are
+    pseudometrics; after factoring by zero distance, the resulting spaces are
+    isometric to $X$ and to $Y$ respectively.
+  \item For the identity correspondence $I_{s,t}\in\mathcal{R}(Z_s,Z_t)$ prove
+    $\dist I_{s,t}=|t-s|\cdot\dist R$, where $Z_t=(R,d_t)/\!\sim$.
+  \item Deduce $d_{GH}(Z_s,Z_t)\le\tfrac12|t-s|\,\dist R$, and conclude that
+    $L_{d_{GH}}(\gamma)\le\tfrac12\dist R$ for the curve
+    $\gamma(t)=Z_t$. Combine
+    with the triangle inequality along a curve to prove that $d_{GH}$
+    is intrinsic on
+    $\GH$ (Theorem 1.24).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Problem 1.15.}
+\begin{enumerate}
+  \item Show that the relation
+    \[
+      R=\bigl(\{x_1\}\times\{y_1,y_2\}\bigr)\cup\bigl(\{x_2,x_3\}\times\{y_3\}\bigr)
+    \]
+    between $X=\{x_1,x_2,x_3\}$ and $Y=\{y_1,y_2,y_3\}$ is irreducible
+    (Definition 1.25). \emph{Hint:} deleting any pair must destroy
+    the property of
+    being a correspondence.
+  \item Prove the ``if'' part of the structure theorem (Proposition 1.31): if
+    $X=\bigcup_i X_i$ and $Y=\bigcup_i Y_i$ are partitions with
+    $\min\{\#X_i,\#Y_i\}=1$ for every $i$, then $R=\bigcup_i(X_i\times Y_i)$ is
+    irreducible. Using the ``only if'' part, list all irreducible
+    correspondences
+    between two three-point sets (their number and their types).
+  \item Let $X=\{x_1,x_2,x_3\}$, $Y=\{y_1,y_2,y_3\}$ be two
+    three-point spaces, and
+    put $\rho_k=|x_ix_j|$, $\nu_k=|y_iy_j|$ where
+    $\{i,j,k\}=\{1,2,3\}$. Order the
+    triples so that $\rho_1\le\rho_2\le\rho_3$ and
+    $\nu_1\le\nu_2\le\nu_3$. Prove
+    \[
+      2d_{GH}(X,Y)=\max\bigl\{|\rho_1-\nu_1|,\ |\rho_2-\nu_2|,\ |\rho_3-\nu_3|\bigr\},
+    \]
+    and compute it explicitly for the side-lengths $\rho=(1,2,3)$ and
+    $\nu=(1,9,10)$, exhibiting an optimal correspondence.
+\end{enumerate}
+
+\bigskip
+\hrule
+\bigskip
+
+\section{Lecture 2: Properties of the Gromov--Hausdorff distance}
+
+\subsection*{A.~Continuity of functionals}
+
+\noindent\textbf{Problem 2.1.}
+\begin{enumerate}
+  \item Prove that $|\diam X-\diam Y|\le 2\,d_{GH}(X,Y)$ for all
+    $X,Y\in\GH$ (this is Proposition 1.16(3)). Deduce that if $X_n\to
+    X$ in $\GH$
+    then $\diam X_n\to\diam X$ (Theorem 2.1), and that the function $\diam$ is
+    $2$-Lipschitz with respect to $d_{GH}$.
+  \item Show that the constant $2$ cannot be improved, by producing $X,Y$ with
+    $|\diam X-\diam Y|=2\,d_{GH}(X,Y)\ne 0$.
+  \item Treat separately the case $\diam X=\infty$ and show that then
+    $\diam X_n\to\infty$ for any sequence $X_n\to X$.
+\end{enumerate}
+
+\subsection*{B.~Density and covering numbers}
+
+\noindent\textbf{Problem 2.2.} Recall that $\dens(X)$ is the least
+cardinality of
+an everywhere dense subset of $X$ (Definition 2.2). Compute $\dens(X)$ and
+justify the answer for:
+\begin{enumerate}
+  \item $X=\R$ and $X=\Q$;
+  \item $X=\Z$ (discrete metric);
+  \item $X=$ a discrete space of cardinality $\kappa$.
+\end{enumerate}
+Deduce that $\dens(X)\le\alephzero$ if and only if $X$ is separable.
+
+\medskip
+\noindent\textbf{Problem 2.3.} Recall that $N_\epsilon(X)$ is the least $n$ for
+which $X$ contains a finite $\epsilon$-net, i.e.\ a finite set meeting every
+closed ball of radius $\epsilon$ (Definition 2.3). Compute $N_\epsilon$ and
+justify:
+\begin{enumerate}
+  \item $X=[0,1]\subset\R$ (give a formula in $\epsilon$);
+  \item $X=\Delta_n$ (the $n$-point simplex);
+  \item $X=$ the unit circle $S^1$ in $\R^2$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Problem 2.4.} Study how density and covering numbers behave
+under scaling. For $\lambda>0$ prove that
+\[
+  \dens(\lambda X)=\dens(X),\qquad N_\epsilon(\lambda X)=N_{\epsilon/\lambda}(X)
+  \quad(\epsilon>0).
+\]
+Deduce $\dens(\lambda S^1)=\alephzero$, $\dens(\lambda\Delta_n)=n$, and find the
+covering numbers $N_\epsilon(\lambda\Delta_n)$ and $N_\epsilon(\lambda S^1)$.
+Compute the limit
+\[
+  \lim_{\epsilon\to 0^+}\epsilon\,N_\epsilon(\lambda S^1)
+\]
+and explain why $N_\epsilon$ is a step function of $\epsilon$.
+
+\medskip
+\noindent\textbf{Problem 2.5.}
+\begin{enumerate}
+  \item Prove that the density is semi-continuous with respect to
+    GH-convergence:
+    if $X_n\to X$ and $\dens X_n\le\kappa$ for all $n$, then $\dens X\le\kappa$
+    (Theorem 2.5). In particular
+    $\dens X\le\liminf_n\dens X_n$.
+  \item Show that the inequality can be strict: construct a sequence of spaces
+    $X_n\to X$ with $\dens X=1$ but $\liminf_n\dens X_n=\alephzero$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Problem 2.6.}
+\begin{enumerate}
+  \item Prove that for every fixed $\epsilon>0$ the covering number satisfies
+    \[
+      N_\epsilon(X)\le\liminf_{n\to\infty}N_\epsilon(X_n)
+      \qquad\text{whenever } X_n\to X
+    \]
+    (Theorem 2.6).
+  \item Deduce that the class of separable spaces is closed under GH-convergence
+    (Corollary 2.7) and that the class of totally bounded spaces is closed under
+    GH-convergence (Corollary 2.8).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Problem 2.7.} Let $X_n$ be compact and $X_n\to X$ in $\GH$.
+\begin{enumerate}
+  \item Prove that $X$ is totally bounded and that its completion
+    $\overline{X}$ is compact; also prove $d_{GH}(X,\overline{X})=0$
+    (Corollary 2.9).
+  \item Explain why ``completeness'' cannot be dropped: show that the
+    non-complete
+    space $(0,1)$ is a GH-limit of the constant sequence of compact
+    spaces $[0,1]$.
+  \item State precisely what is preserved by GH-convergence and what is not.
+\end{enumerate}
+
+\subsection*{C.~Distances to a point and to a simplex}
+
+\noindent\textbf{Problem 2.8.} Compute $d_{GH}(X,\Delta_1)$ and justify, where
+\begin{enumerate}
+  \item $X=[0,1]$;
+  \item $X=\Delta_n$;
+  \item $X=$ the circle $\{z\in\R^2 : |z|=R\}$ of radius $R$;
+  \item $X=$ the round sphere $S^{n-1}\subset\R^n$ of radius $R$.
+\end{enumerate}
+(This is Theorem 2.10: $d_{GH}(X,\Delta_1)=\tfrac12\diam X$.)
+
+\medskip
+\noindent\textbf{Problem 2.9.} Let $X$ be a bounded metric space with $\#X<n$
+and let $\Delta_n$ be the $n$-point simplex. Prove
+\[
+  2d_{GH}(X,\Delta_n)=\max\{1,\ \diam X-1\},
+\]
+and verify the formula for $X=\{0,\tfrac12\}\subset\R$ and $n=3$
+(Theorem 2.11, first case).
+
+\medskip
+\noindent\textbf{Problem 2.10.} Let $X$ be a finite metric space with
+$\#X=n\ge 2$, and let
+$\epsilon(X)=\min\{|xy| : x\ne y\}$ be its least non-zero distance. Prove
+\[
+  2d_{GH}(X,\Delta_n)=\max\{1-\epsilon(X),\ \diam X-1\},
+\]
+and verify it for $X=\{0,\tfrac12,2\}\subset\R$ (Theorem 2.11, second case).
+\emph{Hint:} for the upper bound use the convexity of $d\mapsto|d-1|$ on the
+finite set of distances of $X$.
+
+\medskip
+\noindent\textbf{Problem 2.11.} Explain why the existence of an isometric
+embedding does not imply vanishing of the GH-distance: show that
+$\Delta_1\subset\Delta_n$ isometrically, and yet
+$d_{GH}(\Delta_1,\Delta_n)=\tfrac12$ for $n\ge 2$. Derive this value both from
+$d_{GH}(X,\Delta_1)=\tfrac12\diam X$ and from the formula of Problem 2.9.
+
+\subsection*{D.~Relation to uniform convergence of metrics}
+
+\noindent\textbf{Problem 2.12.} Let $X$ be a fixed set and $d_k,d$ metrics on
+$X$ such that
+\[
+  \|d_k-d\|_\infty\coloneqq\sup_{x,y\in X}|d_k(x,y)-d(x,y)|\longrightarrow 0,
+\]
+and put $X_k=(X,d_k)$, $X_\infty=(X,d)$.
+\begin{enumerate}
+  \item Explain carefully in what sense the metrics $d_k$ converge to $d$
+    ``uniformly''. Write the $\epsilon$-$N$ formulation and state
+    explicitly which
+    quantifier ranges over all pairs $(x,y)\in X\times X$
+    simultaneously. Give an
+    example showing that this is stronger than pointwise convergence
+    on each fixed
+    pair.
+  \item Prove that $d_k\rightrightarrows d$ implies $X_k\to X_\infty$ in $\GH$
+    (Theorem 2.12), and identify the distortion of the identity map with
+    $\|d_k-d\|_\infty$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Problem 2.13.} Give an explicit family satisfying
+the hypotheses
+of Theorem 2.12 and compute the quantitative bound. On $X=\{0,1\}$ put
+$d_k(0,1)=1+1/k$, $d(0,1)=1$.
+\begin{enumerate}
+  \item Compute $\|d_k-d\|_\infty$ and the exact value $d_{GH}(X_k,X_\infty)$.
+  \item Verify the general quantitative bound
+    $d_{GH}(X_k,X_\infty)\le\tfrac12\|d_k-d\|_\infty$ (from the proof of
+    Theorem 2.12) and check whether it is sharp here.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Problem 2.14.} Show that the converse of Theorem 2.12 fails:
+GH-convergence does not force uniform convergence of metrics on a fixed set.
+Following the note after Theorem 2.12, let $X=\Z$ with $d(x,y)=|x-y|$, and for
+each $k\ge 2$ let $\pi_k$ be the transposition of $0$ and $k$ and put
+$d_k(x,y)=|\pi_k(x)-\pi_k(y)|$.
+\begin{enumerate}
+  \item Verify that each $d_k$ is a metric and that $(X,d_k)$ is isometric to
+    $(X,d)$; hence $X_k\to X_\infty$ in $\GH$.
+  \item Compute $d_k(0,1)$ and conclude that $d_k$ does not converge to $d$ even
+    pointwise. Explain the meaning of this phenomenon (``GH-convergence is
+    label-free'').
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Problem 2.15.} For $n\ge 1$ let
+$X_n=\{k/n : k=0,1,\dots,n\}\subset[0,1]$ with the induced metric.
+\begin{enumerate}
+  \item Show that $d_H(X_n,[0,1])=\dfrac{1}{2n}$ and deduce
+    $d_{GH}(X_n,[0,1])\le\dfrac{1}{2n}$; hence $X_n\to[0,1]$ in $\GH$.
+  \item Compute $\diam X_n$, $\epsilon(X_n)$ and $\dens(X_n)$, and compare with
+    $\diam[0,1]$, $\dens[0,1]$.
+  \item Estimate $N_\epsilon(X_n)$ and $N_\epsilon([0,1])$, and check the
+    inequalities of Problems 2.5 and 2.6 on this example.
+  \item Discuss which of the quantities in (b)--(c) are semicontinuous but not
+    continuous along the sequence $X_n$.
+\end{enumerate}
+
+\bigskip
+\hrule
+\bigskip
+
+\section*{Answers and hints}
+
+\textbf{1.1} (a) a metric; (b) a generalized pseudometric but not a generalized
+metric, since $\rho(x,-x)=0$ for $x\ne 0$ (the triangle inequality holds because
+$|x^2-z^2|\le|x^2-y^2|+|y^2-z^2|$); (c) a distance but not a generalized
+pseudometric: $\rho(0,2)=4>1+1=\rho(0,1)+\rho(1,2)$; (d) a metric (a bounded
+metric). Thus (c) is a distance that is not a generalized pseudometric, and (b)
+is a generalized pseudometric that is not a generalized metric.
+
+\medskip
+\noindent\emph{The hints below are deliberately brief; complete arguments should
+be supplied by the reader.}
+
+\subsection*{Lecture 1}
+
+\noindent\textbf{1.1} (a) a metric; (b) a generalized pseudometric but not a
+generalized metric, since $\rho(x,-x)=0$ for $x\ne 0$ (the triangle inequality
+holds because $|x^2-z^2|\le|x^2-y^2|+|y^2-z^2|$); (c) a distance but not a
+generalized pseudometric: $\rho(0,2)=4>1+1=\rho(0,1)+\rho(1,2)$; (d) a metric (a
+bounded metric). Thus (c) is a distance that is not a generalized pseudometric,
+and (b) is a generalized pseudometric that is not a generalized metric.
+
+\medskip
+\noindent\textbf{1.2} As in the notes: $\sup_{a\in A}|aB|\le r$ forces
+$A\subset U_r(B)$ (the supremum being strictly smaller than $r$), and conversely
+$A\subset U_r(B)$ gives $\sup_{a\in A}|aB|\le r$; this yields the equality with
+the first infimum, while the second follows from
+$U_r(A)\subset B_r(A)\subset U_{r'}(A)$ for every $r'<r$.
+
+\medskip
+\noindent\textbf{1.3} (a) $\tfrac12$, attained at $x=3/2$; (b) $1$, attained at
+the centre of the disc; (c) $2$, attained at $a=0$ or $a=5$.
+
+\medskip
+\noindent\textbf{1.4} (a) is Corollary 1.7; (b) on the family of closed subsets
+positive definiteness holds (Proposition 1.6), and it can fail only for
+non-closed sets; (c) e.g.\ $A=(0,1)$ and $B=[0,1]$.
+
+\medskip
+\noindent\textbf{1.5} If $x\in U_r(U_s(A))$, pick $y\in U_s(A)$ with $|xy|<r$
+and $a\in A$ with $|ya|<s$; then $|xa|<r+s$. The triangle inequality for $d_H$
+then follows exactly as in Proposition 1.4.
+
+\medskip
+\noindent\textbf{1.6} (a) $\dist R=|1-2|=1$. (b) A supremum over a smaller set
+cannot increase. (c) The inequality follows from the ``chain''
+$\bigl||xz|-|x'z'|\bigr|\le\bigl||xy|-|x'y'|\bigr|+\bigl||yz|-|y'z'|\bigr|$ for
+suitable $y,y'$. A strict example: take $X=Z=\{0,1\}$, $Y=\{0,2\}$ and
+$\sigma=\{(0,2),(1,0)\}$, $\tau=\{(0,1),(2,0)\}$; then
+$\dist\sigma=\dist\tau=1$ while $\tau\circ\sigma=\{(0,0),(1,1)\}$ has
+$\dist(\tau\circ\sigma)=0$.
+
+\medskip
+\noindent\textbf{1.7} If $\dist R=0$ then $|xx'|=|yy'|$ for all
+$(x,y),(x',y')\in R$; as the projections are onto, $R$ is the graph of a
+surjective distance-preserving map, i.e.\ an isometry. The converse
+is immediate.
+
+\medskip
+\noindent\textbf{1.8} (a) $R=\{(x,y)\in X'\times Y' : |xy|<h\}$ projects onto
+both factors; for two of its elements,
+$\bigl||xx'|-|yy'|\bigr|\le|xy|+|x'y'|<2h$, so $\dist R\le 2h$.
+(b) $d_{GH}(\{0,a\},\{0,b\})=\tfrac12|a-b|$, attained by the bijection
+$\{(0,0),(a,b)\}$, whose distortion is $|a-b|$.
+
+\medskip
+\noindent\textbf{1.9} (a) $\mathcal{R}(\Delta_1,X)=\{\Delta_1\times X\}$ and its
+distortion is $\diam X$. (b) the full correspondence $X\times Y$ has distortion
+$\max\{\diam X,\diam Y\}$; equality for $X=\Delta_1$, $Y=\Delta_2$.
+(c) $|\diam X-\diam Y|\le\dist R$ for every correspondence $R$; equality again
+for $X=\Delta_1$, $Y=\Delta_2$.
+
+\medskip
+\noindent\textbf{1.10} (a) The identity map $\lambda X\to\mu X$ has distortion
+$|\lambda-\mu|\diam X$. (b) Rescale every element of a correspondence.
+(c) For $s<t$, $d_{GH}(sX,tX)=\tfrac12(t-s)\diam X$, which equals the length of
+$\gamma$ between $\gamma(s)$ and $\gamma(t)$; hence $\gamma$ is a shortest
+curve.
+
+\medskip
+\noindent\textbf{1.11} (a) Apply
+$\dist(\tau\circ\sigma)\le\dist\sigma+\dist\tau$, Proposition 1.13. (b) Here
+$d_{GH}$ fails to be a metric: for the non-isometric spaces $[0,1]$ and $(0,1)$
+one has $d_{GH}([0,1],(0,1))=0$. (c) Since $\Q$ is dense in $\R$, we have
+$d_H(\Q,\R)=0$, and therefore $d_{GH}(\Q,\R)=0$.
+
+\medskip
+\noindent\textbf{1.12} Any correspondence between $\Delta_n$ and $\Delta_m$ with
+$n\ne m$ is not a bijection graph, so some point has two images and this pair
+realizes distortion $1$; hence $1\le\dist R\le 1$ and the infimum equals $1$,
+giving $d_{GH}(\Delta_n,\Delta_m)=\tfrac12$. The family $\{\Delta_n\}$ is
+therefore $\tfrac12$-separated, so $\GH$ is not separable.
+
+\medskip
+\noindent\textbf{1.13} (a) Telescoping over the increments (each $<2^{-k}$)
+gives
+$\bigl||x_nx_n'|-|x_mx_m'|\bigr|<\sum_{k\ge n}2^{-k}<2^{-(n-1)}$ for $m\ge n$.
+(b) The limit defines a pseudometric on the threads; after factoring by
+``distance $0$'', the relations $R_n'$ are correspondences with
+$\dist R_n'\le 2^{-(n-1)}$, so $d_{GH}(X,X_n)\le 2^{-n}\to 0$.
+
+\medskip
+\noindent\textbf{1.14} (a) For $0<t<1$ the function $d_t$ is a metric on $R$;
+$d_0$ and $d_1$ are pseudometrics and $Z_0\approx X$, $Z_1\approx Y$.
+(b) $\dist I_{s,t}=|t-s|\dist R$ follows directly from the definition of
+distortion. (c) Hence
+$d_{GH}(Z_s,Z_t)\le\tfrac12|t-s|\dist R$ and $L(\gamma)\le\tfrac12\dist R$;
+taking the infimum over all correspondences, and using
+$d_{GH}(\gamma(0),\gamma(1))\le L(\gamma)$, shows that $d_{GH}$ is intrinsic.
+
+\medskip
+\noindent\textbf{1.15} (a) Deleting $(x_1,y_1)$ or $(x_1,y_2)$ leaves $y_1$ or
+$y_2$ uncovered, and deleting $(x_2,y_3)$ or $(x_3,y_3)$ leaves $x_2$ or $x_3$
+uncovered; so no proper subrelation is a correspondence. (b) Under
+the partitions
+with $\min\{\#X_i,\#Y_i\}=1$ the pairs of each block are forced; between two
+three-point sets there are $6$ bijections
+$(\{1,1,1\}\leftrightarrow\{1,1,1\})$ and $9$ correspondences of type
+$\{2,1\}\leftrightarrow\{2,1\}$ of size $4$, hence $15$ irreducible
+correspondences in total. (c) $2d_{GH}(X,Y)=\max_k|\rho_k-\nu_k|$; for
+$\rho=(1,2,3)$, $\nu=(1,9,10)$ this maximum is $7$, so $d_{GH}(X,Y)=7/2$
+(realized e.g.\ by $X=\{0,1,3\}$, $Y=\{0,1,10\}$, attained by the identity graph
+$\{(0,0),(1,1),(3,10)\}$).
+
+\subsection*{Lecture 2}
+
+\noindent\textbf{2.1} (a) For every correspondence $R$, pairs
+$(x,y),(x',y')$ with $|xx'|$ near $\diam X$ and $|yy'|$ near $\diam Y$ give
+$|\diam X-\diam Y|\le\dist R$; passing to the infimum yields the bound, so
+$\diam$ is $2$-Lipschitz and continuous. (b) Sharpness: $X=\Delta_1$,
+$Y=\Delta_2$ give $|\diam X-\diam Y|=1=2d_{GH}(X,Y)$. (c) If
+$d_{GH}(X,Y)<\infty$
+and $\diam X=\infty$, the inequality forces $\diam Y=\infty$; hence
+$\diam X_n\to\infty$.
+
+\medskip
+\noindent\textbf{2.2} (a) $\dens\R=\dens\Q=\alephzero$; (b)
+$\dens\Z=\alephzero$;
+(c) a discrete space of cardinality $\kappa$ has $\dens=\kappa$. Consequently
+$\dens X\le\alephzero$ iff $X$ is separable.
+
+\medskip
+\noindent\textbf{2.3} (a) $N_\epsilon([0,1])=\lceil 1/(2\epsilon)\rceil$;
+(b) $N_\epsilon(\Delta_n)=n$ for $0<\epsilon<1$ (and $1$ for $\epsilon\ge 1$);
+(c) $N_\epsilon(S^1)=\min\{n\ge 1 : 2\sin(\pi/2n)\le\epsilon\}$. A space is
+totally bounded iff $N_\epsilon(X)<\infty$ for every $\epsilon>0$.
+
+\medskip
+\noindent\textbf{2.4} (a) If $X_n\to X$ and each $X_n$ has a dense subset of
+size $\le\kappa$, then so does $X$ (pass to the GH-limit of these subsets).
+(b) $X_n=\{k/n^2 : k=0,\dots,n\}$ has $\diam X_n=1/n\to 0$, so
+$X_n\to\Delta_1$, while $\dens X_n=n+1\to\alephzero$; thus
+$\dens\Delta_1=1<\alephzero$.
+
+\medskip
+\noindent\textbf{2.5} For (a) use Theorem 2.6: for each fixed $\epsilon>0$,
+$N_\epsilon(X)\le\liminf_n N_\epsilon(X_n)$. Then (b) follows: if all
+$N_\epsilon(X_n)<\infty$ for a given $\epsilon$, then
+$N_\epsilon(X)<\infty$, and
+taking all $\epsilon>0$ gives total boundedness; separability is the case of
+countable $\epsilon$-nets.
+
+\medskip
+\noindent\textbf{2.6} (a) Each $N_\epsilon(X_n)<\infty$ (compactness) forces
+$N_\epsilon(X)<\infty$, so $X$ is totally bounded; its completion
+$\overline{X}$ is complete and totally bounded, hence compact, and
+$d_{GH}(X,\overline{X})=0$ because $X$ is dense in $\overline{X}$.
+(b) $d_{GH}([0,1],(0,1))=0$, so the constant sequence $[0,1]$ converges to the
+non-complete space $(0,1)$. (c) Preserved: total boundedness, compactness of the
+completion, separability, diameter; not preserved: completeness.
+
+\medskip
+\noindent\textbf{2.7} Scaling is a bi-Lipschitz bijection, so
+$\dens(\lambda X)=\dens(X)$ and $N_\epsilon(\lambda X)=N_{\epsilon/\lambda}(X)$.
+Hence $\dens(\lambda S^1)=\alephzero$, $\dens(\lambda\Delta_n)=n$,
+$N_\epsilon(\lambda\Delta_n)=n$ for $0<\epsilon<\lambda$, and
+$\lim_{\epsilon\to 0^+}\epsilon N_\epsilon(\lambda S^1)=\pi\lambda$;
+the covering
+number is a step function because it jumps only at the values
+$\epsilon=2\lambda\sin(\pi/2n)$.
+
+\medskip
+\noindent\textbf{2.8} Thm~2.10 gives
+$d_{GH}(X,\Delta_1)=\tfrac12\diam X$, so (a) $\tfrac12$; (b) $\tfrac12$;
+(c) $R$; (d) $R$.
+
+\medskip
+\noindent\textbf{2.9} Here $\#X=2<3$, so
+$2d_{GH}(X,\Delta_3)=\max\{1,\tfrac12-1\}=1$ and $d_{GH}(X,\Delta_3)=\tfrac12$.
+
+\medskip
+\noindent\textbf{2.10} Here $\epsilon(X)=\tfrac12$ and $\diam X=2$, so
+$2d_{GH}(X,\Delta_3)=\max\{1-\tfrac12,2-1\}=1$ and
+$d_{GH}(X,\Delta_3)=\tfrac12$.
+
+\medskip
+\noindent\textbf{2.11} $\Delta_1\subset\Delta_n$ isometrically, yet
+$d_{GH}(\Delta_1,\Delta_n)=\tfrac12\diam\Delta_n=\tfrac12$; the same
+value follows
+from Problem 2.9 since $\#\Delta_1=1<n$.
+
+\medskip
+\noindent\textbf{2.12} (a) Uniform convergence is convergence in the sup-norm on
+$X\times X$: for every $\epsilon>0$ there is $N$ with
+$|d_k(x,y)-d(x,y)|\le\epsilon$ for all $k\ge N$ and all pairs $(x,y)$ at once;
+this is stronger than pointwise convergence. For instance, on $X=\R$ with
+$d(x,y)=|x-y|$, the metrics $d_k(x,y)=\min\{|x-y|,k\}$ converge to $d$ pointwise
+(even eventually, for each fixed pair) but $\|d_k-d\|_\infty=\infty$ for every
+$k$. (b) $\dist\mathrm{id}=\|d_k-d\|_\infty\to 0$, so
+$d_{GH}(X_k,X_\infty)\le\tfrac12\|d_k-d\|_\infty\to 0$.
+
+\medskip
+\noindent\textbf{2.13} $\|d_k-d\|_\infty=1/k$ and
+$d_{GH}(X_k,X_\infty)=1/(2k)$; the bound
+$d_{GH}(X_k,X_\infty)\le\tfrac12\|d_k-d\|_\infty$ is therefore an equality here
+(it is sharp).
+
+\medskip
+\noindent\textbf{2.14} (a) Each transposition $\pi_k$ is an isometry of $\Z$, so
+$(X,d_k)\approx(X,d)$ and $d_{GH}(X_k,X_\infty)=0$. (b)
+$d_k(0,1)=|\pi_k(0)-\pi_k(1)|=|k-1|=k-1\to\infty$ while $d(0,1)=1$;
+GH-convergence is insensitive to relabelling of the points.
+
+\medskip
+\noindent\textbf{2.15} (a) $d_H(X_n,[0,1])=\tfrac{1}{2n}$ (the worst points are
+the midpoints $k/n+1/(2n)$), hence
+$d_{GH}(X_n,[0,1])\le\tfrac{1}{2n}\to 0$. (b) $\diam X_n=1$,
+$\epsilon(X_n)=1/n$, $\dens X_n=n+1$, against $\diam[0,1]=1$ and
+$\dens[0,1]=\alephzero$. (c) $N_\epsilon([0,1])=\lceil 1/(2\epsilon)\rceil$, and
+the inequalities of Problems 2.4--2.5 hold along $X_n$. (d) The diameter is
+continuous along $X_n$, whereas density and covering numbers are only
+semicontinuous here: $\dens X_n=n+1$ is finite for every $n$ while the limit is
+$\dens[0,1]=\alephzero$.
+
+\end{document}

@@ -1,0 +1,303 @@
+% !TEX root = exercises_lecture03_en.tex
+% Problem set for Lecture 3 of the mini-course
+% "Compact metric spaces in Gromov--Hausdorff topology"
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathrsfs}
+\usepackage{mathtools}
+\usepackage{geometry}
+\geometry{left=2.4cm,right=2.4cm,top=2.4cm,bottom=2.4cm}
+\usepackage{enumitem}
+\usepackage[breaklinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+% --- operators -------------------------------------------------------------
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dis}{dis}
+\DeclareMathOperator{\dens}{dens}
+
+% --- classes ---------------------------------------------------------------
+\newcommand{\GH}{\mathcal{GH}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Rels}{\mathcal{R}}
+
+% --- distances -------------------------------------------------------------
+\newcommand{\ghdist}[2]{d_{GH}(#1, #2)}
+\newcommand{\hdist}[2]{d_H(#1, #2)}
+
+% --- brackets --------------------------------------------------------------
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\set}[1]{\left\{ #1 \right\}}
+\newcommand{\bracket}[1]{\left[ #1 \right]}
+\newcommand{\paren}[1]{\left( #1 \right)}
+
+% --- problem environment ---------------------------------------------------
+\newtheorem{problem}{Problem}
+\renewcommand{\theproblem}{3.\arabic{problem}}
+
+% --- lists -----------------------------------------------------------------
+\setlist[enumerate]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=2pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Problem Set}\\[5pt]
+{\large Lecture 3: Compact metric spaces in GH-topology}\\[3pt]
+{\normalsize Mini-course: \emph{Introduction and basic properties of the Gromov--Hausdorff distance}}\\[2pt]
+{\normalsize (after A.\,O.~Ivanov)}\\[7pt]
+{\small 15 problems}
+\end{center}
+
+\medskip
+\noindent\rule{\textwidth}{0.4pt}
+\medskip
+
+\subsection*{Notation and conventions}
+
+A metric space is denoted by a capital letter, and the distance between its points $x,y$ is written $|xy|$. The \emph{diameter\/} is $\diam X=\sup_{x,y\in X}|xy|$, and for a finite $X$ we put $\epsilon(X)=\min_{x\ne y}|xy|$. The space $\Delta_1$ is a single point; for $n\ge2$ and $r>0$ the space $r\Delta_n$ is the $n$-point \emph{simplex of scale $r$}: a set of $n$ points in which all non-zero distances equal $r$ (Definition 3.6). For a partition $D=\{X_1,\dots,X_n\}$ of $X$ into non-empty parts we set $\diam D=\max_i\diam X_i$ and $\alpha(D)=\min_{i<j}|X_iX_j|$, where $|X_iX_j|=\inf\set{|xy|:x\in X_i,\ y\in X_j}$ (Definition 3.9); $\mathcal D_n(X)$ is the set of all such partitions. We write $\M$ for the class of compact metric spaces considered up to isometry, $\Rels(X,Y)$ for the set of all \emph{correspondences\/} between $X$ and $Y$, and $\dis R$ for the \emph{distortion\/} of a relation $R$, so that
+\[
+\ghdist{X}{Y}=\frac12\inf\set{\dis R : R\in\Rels(X,Y)}.
+\]
+For $\varepsilon>0$, an \emph{$\varepsilon$-net\/} in $X$ is a subset $T\subset X$ such that every point of $X$ is at distance $\le\varepsilon$ from $T$; $N_\varepsilon(X)$ denotes the least cardinality of an $\varepsilon$-net in $X$. A family $\mathcal C\subset\M$ is \emph{precompact\/} if its closure in $\M$ is compact. The exact general formula for the distance to a simplex in terms of partitions (Theorem 3.10) goes back to \cite{GrigorievIvanovTuzhilin2019}.
+
+Numbered references such as ``Proposition 1.16'' or ``Theorem 2.11'' point to the lecture notes for Lectures 1 and 2; references ``Definition 3.6'', ``Theorem 3.8'', ``Corollary 3.11'' point to Lecture 3. (In the notes the environments are typeset under the names \emph{Proposal\/} for propositions and \emph{Consequence\/} for corollaries.)
+
+\medskip
+\noindent\rule{\textwidth}{0.4pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{A. The metric on $\mathcal M$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}\label{pr:posdef}
+Prove that $d_{GH}$ is positive definite on $\M$: if $X,Y\in\M$ and $\ghdist{X}{Y}=0$, then $X$ and $Y$ are isometric (Theorem 3.1).
+\begin{enumerate}
+\item For every $n$ choose $R_n\in\Rels(X,Y)$ with $\dis R_n\le 1/n$. Viewing each $R_n$ as a non-empty compact subset of $X\times Y$, explain --- using the Hausdorff--Blaschke theorem --- why the sequence $\{R_n\}$ has a subsequence converging in the Hausdorff metric $\hdist{\cdot}{\cdot}$ to a non-empty compact $R\subset X\times Y$.
+\item Show that $\dis$ is continuous on the non-empty compact subsets of $X\times Y$ with respect to $\hdist{\cdot}{\cdot}$, and deduce that $\dis R=0$.
+\item Conclude from Proposition 1.14 that $R$ is the graph of an isometry $X\to Y$.
+\item Exhibit, inside the non-compact space $\mathbb R$, a sequence of non-empty compact subsets having \emph{no\/} $\hdist{\cdot}{\cdot}$-convergent subsequence, and explain which step above fails for it.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}
+Let $X,Y\in\M$. Prove the following and conclude that $(\M,\ghdist{\cdot}{\cdot})$ is a metric space.
+\begin{enumerate}
+\item \emph{Finiteness.} Deduce from Proposition 1.16~(2) that
+\[
+2\ghdist{X}{Y}\le\max\{\diam X,\diam Y\}<\infty .
+\]
+\item \emph{Symmetry.} Show that if $R\in\Rels(X,Y)$ then $R^{-1}:=\set{(y,x):(x,y)\in R}\in\Rels(Y,X)$ and $\dis R^{-1}=\dis R$; hence $\ghdist{X}{Y}=\ghdist{Y}{X}$.
+\item \emph{Triangle inequality.} Recall that $d_{GH}$ is a generalized pseudometric on $\GH$ (Theorem 1.17); combining it with the positive definiteness of Problem \ref{pr:posdef} yields the metric axioms on $\M$.
+\item Check the axioms on the example $X=\Delta_1$, $Y=\Delta_2$: compute $\ghdist{\Delta_1}{\Delta_2}=\ghdist{\Delta_2}{\Delta_1}$ and verify the inequality of (a).
+\end{enumerate}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{B. Completeness of $\mathcal M$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Prove that $\M$ is complete (Theorem 3.2).
+\begin{enumerate}
+\item State the two ingredients: $\GH$ is complete (Theorem 1.20), and $\M$ is closed under GH-convergence (Corollary 2.9).
+\item Verify the closedness step carefully: if $X_n\in\M$ and $X_n\to X$ in $\GH$, show that the limit is isometric to a compact space. (Use Corollary 2.9, and recall that spaces at GH-distance $0$ are identified in $\M$.)
+\item Conclude: a Cauchy sequence in $\M$ converges to some $X\in\GH$ which, by closedness, lies in $\M$.
+\item Show that closedness does \emph{not\/} make $\M$ compact: prove that $\ghdist{\Delta_m}{\Delta_n}=\tfrac12$ whenever $m\ne n$ (use Theorem 3.8), and deduce that the sequence $\{\Delta_n\}$ has no convergent subsequence.
+\end{enumerate}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{C. Separability of $\mathcal M$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Prove that $\M$ is separable (Theorem 3.3).
+\begin{enumerate}
+\item Let $\mathcal F$ be the set of all finite metric spaces with rational distances. Show that $\mathcal F$ is countable.
+\item Let $X\in\M$ and $\varepsilon>0$. Choose a finite $\tfrac\varepsilon2$-net $S\subset X$. Prove that $(S,|\cdot|_X)$ satisfies $\ghdist{X}{S}\le\tfrac\varepsilon2$ (construct an explicit correspondence).
+\item Show that the distances of the finite metric space $S$ can be replaced by rational numbers $q_{ss'}$ with $\abs{q_{ss'}-|ss'|_X}\le\delta$ for a prescribed $\delta>0$, \emph{in such a way that $(S,q)$ is again a metric space}. (Careful: rounding each distance independently may destroy the triangle inequality. Hints: first make all triangle inequalities strict by the replacement $d\mapsto d+\beta$, then round \emph{down\/} to rationals with error $<\beta/2$, and let $\beta\to0$.)
+\item Deduce that $\mathcal F$ is dense in $\M$, hence $\M$ is separable.
+\item The whole class $\GH$ is \emph{not\/} separable (Theorem 1.19). Explain why this does not contradict (d).
+\end{enumerate}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{D. Gromov's precompactness criterion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+For each family $\mathcal C\subset\M$ below decide whether it is precompact, justifying the answer with Gromov's criterion (Theorem 3.4):
+\begin{enumerate}
+\item $\mathcal C_1=$ all non-empty compact subsets of $[0,1]$ with the induced metric;
+\item $\mathcal C_2=\set{\Delta_n : n\in\mathbb N}$;
+\item $\mathcal C_3=\set{\lambda S^1 : 0<\lambda\le 1}$ (scaled circles);
+\item $\mathcal C_4=\set{\set{0,t} : t\in[0,5]}$ (two-point subspaces of the line);
+\item $\mathcal C_5=\set{X\in\M : \#X\le N,\ \diam X\le D}$ for fixed $N\in\mathbb N$ and $D>0$;
+\item $\mathcal C_6=\set{\Delta_n : n\le N}$ for a fixed $N$.
+\end{enumerate}
+In each case identify which of the two conditions of the criterion is the decisive one.
+\end{problem}
+
+\begin{problem}
+Prove the \emph{necessity\/} direction of Gromov's criterion (Theorem 3.4): if $\mathcal C\subset\M$ is precompact, then
+\begin{enumerate}
+\item there is $D<\infty$ with $\diam X\le D$ for all $X\in\mathcal C$;
+\item for every $\varepsilon>0$ there is $N(\varepsilon)\in\mathbb N$ such that $N_\varepsilon(X)\le N(\varepsilon)$ for all $X\in\mathcal C$.
+\end{enumerate}
+\emph{Hint.} $\overline{\mathcal C}$ is compact. For (a) use that $\diam$ is continuous on $\GH$ (Theorem 2.1) and hence attains a maximum on $\overline{\mathcal C}$. For (b) use that $N_\varepsilon$ is upper semicontinuous (Theorem 2.6): an upper semicontinuous function on a compact space is bounded above. Explain why every space in $\overline{\mathcal C}$ is compact, so that all the numbers $N_\varepsilon(X)$ are finite.
+\end{problem}
+
+\begin{problem}[a $\delta$-net gives a small GH-distance]
+Let $T$ be a $\delta$-net in a metric space $X$.
+\begin{enumerate}
+\item Prove that $R=\set{(x,t)\in X\times T : |xt|\le\delta}$ is a correspondence between $X$ and $T$.
+\item Prove that $\dis R\le 2\delta$, and hence $\ghdist{X}{T}\le\delta$. (This is the estimate used in Step 5 of the proof of Theorem 3.4.)
+\item In that proof the finite spaces $T_{n,k}$ and $T_k$ are joined by the identity bijection. Explain why it is a correspondence, and why its distortion tends to $0$ along the chosen subsequence.
+\item Combine (b) with the triangle inequality for $d_{GH}$ and the convergence of the distance matrices to conclude $\ghdist{X_{n_j}}{X}\le\tfrac1k+\ghdist{T_{n_j,k}}{T_k}+\tfrac1k\to\tfrac2k$, and let $k\to\infty$.
+\end{enumerate}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{E. Geodesicity of $\mathcal M$}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}\label{pr:geodesic}
+Prove that $\M$ is geodesic (Theorem 3.5).
+\begin{enumerate}
+\item Given $X,Y\in\M$, explain why an \emph{optimal\/} correspondence $R\in\Rels(X,Y)$ with $\dis R=2\ghdist{X}{Y}$ exists. (Recall that $X\times Y$ is compact and $\dis$ is continuous.)
+\item For $t\in[0,1]$ set $Z_t=(R,d_t)$, where $d_t\bigl((x,y),(x',y')\bigr)=(1-t)|xx'|_X+t|yy'|_Y$. Show that $Z_0$ is isometric to $X$, that $Z_1$ is isometric to $Y$, and that $Z_t\in\M$.
+\item Show that the identity relation $I_{s,t}\subset Z_s\times Z_t$ is a correspondence and that $\dis I_{s,t}=|t-s|\,\dis R$; deduce $\ghdist{Z_s}{Z_t}\le(t-s)\ghdist{X}{Y}$ for $0\le s\le t\le1$.
+\item Conclude that $\gamma(t)=Z_t$ is a shortest curve, i.e.\ $L(\gamma)=\ghdist{X}{Y}$, so that $\M$ is geodesic.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[an explicit geodesic]
+Let $X=\Delta_1$ and $Y=\Delta_2=\set{p,q}$.
+\begin{enumerate}
+\item Find an optimal correspondence in $\Rels(\Delta_1,\Delta_2)$ and compute $\ghdist{\Delta_1}{\Delta_2}$.
+\item Show that the space $Z_t$ produced in Problem \ref{pr:geodesic} is isometric to $t\Delta_2$ (a two-point space with distance $t$), and that $\gamma(t)=t\Delta_2$ is the geodesic from $\Delta_1$ to $\Delta_2$.
+\item Using Proposition 1.16~(4), compute $\ghdist{s\Delta_2}{t\Delta_2}=\tfrac12|t-s|$ and check $L(\gamma)=\tfrac12=\ghdist{\Delta_1}{\Delta_2}$.
+\item Replace $\Delta_2$ by $\set{0,d}$ (two points at distance $d>0$) and repeat: show that the geodesic from $\Delta_1$ to $\set{0,d}$ is $\gamma(t)=(td)\Delta_2$ and compute its length.
+\end{enumerate}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{F. Distance to a simplex}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}[two-point space, Example 3.12]\label{pr:twopoint}
+Let $X=\set{a,b}$ with $|ab|=d>0$, so $\diam X=\epsilon(X)=d$. Verify each case of Example 3.12:
+\begin{enumerate}
+\item $n=1$: $\ghdist{X}{r\Delta_1}=\tfrac12 d$ (recall $r\Delta_1=\Delta_1$; Theorem 2.10);
+\item $n=2$: $\ghdist{X}{r\Delta_2}=\tfrac12|r-d|$ (Corollary 3.11, since $\#X=n$);
+\item $n\ge3$: $\ghdist{X}{r\Delta_n}=\tfrac12\max\{r,d-r\}$ (Theorem 3.8, since $\#X<n$);
+\item for $n\ge3$ find $\min_{r>0}\ghdist{X}{r\Delta_n}$ and the value of $r$ realizing it.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[larger simplex, Theorem 3.8]\label{pr:larger}
+Let $X$ be a bounded metric space with $\diam X=D$ and $\#X<n$.
+\begin{enumerate}
+\item Check that for $r=1$ the formula of Theorem 3.8 reduces to the ``$\#X<n$'' case of Theorem 2.11, so nothing is proved twice.
+\item Show that $\ghdist{X}{r\Delta_n}$ depends on $X$ only through $D$; find $\min_{r>0}\ghdist{X}{r\Delta_n}=\tfrac14 D$ and the minimizing $r$.
+\item Show that $r\mapsto\ghdist{X}{r\Delta_n}$ is convex on $(0,\infty)$ and tends to $+\infty$ as $r\to0^+$ and as $r\to\infty$.
+\item Let $\Delta_\infty$ be the countable simplex (all non-zero distances equal $1$). Compute $\ghdist{\Delta_m}{\Delta_\infty}$ for every finite $m$, and decide whether $\Delta_m\to\Delta_\infty$ as $m\to\infty$.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[partitions, Theorem 3.10]\label{pr:partitions}
+Let $X=\set{0,1,2}\subset\mathbb R$ (three collinear points), and consider $\Delta_2$.
+\begin{enumerate}
+\item List all partitions in $\mathcal D_2(X)$ and compute $\diam D$ and $\alpha(D)$ for each.
+\item Using Theorem 3.10, show that
+\[
+2\ghdist{X}{r\Delta_2}=\max\{1,\ r-1,\ 2-r\}.
+\]
+\item Determine the set of all $r>0$ for which $\ghdist{X}{r\Delta_2}=\tfrac12$.
+\item Explain why the partition $\set{\set{0,2},\set{1}}$ is never optimal.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[equal cardinalities, Corollary 3.11]\label{pr:equalcard}
+Let $X\in\M$ be finite with $\#X=n\ge2$ and $\diam X=D$.
+\begin{enumerate}
+\item Prove that $2\ghdist{X}{r\Delta_n}=\max\{r-\epsilon(X),\ D-r\}$.
+\item Find $\min_{r>0}\ghdist{X}{r\Delta_n}=\tfrac14\bigl(D-\epsilon(X)\bigr)$ and the minimizing $r$.
+\item Apply this to $X=\Delta_n$ and show that $r\Delta_n$ is isometric to $\Delta_n$ if and only if $r=1$.
+\item Show that this corollary is the special case of Theorem 3.10 in which the only partition of $X$ into $n$ non-empty parts is the partition into singletons.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[consistency with Chapter 2]
+Show that the Chapter-3 formulas at $r=1$ reproduce the results already proved in Chapter 2 (Theorem 2.11), and clarify the role of rescaling.
+\begin{enumerate}
+\item Theorem 3.8 at $r=1$ gives $2\ghdist{X}{\Delta_n}=\max\{1,\ \diam X-1\}$ for $\#X<n$ --- exactly the second formula of Theorem 2.11.
+\item Corollary 3.11 at $r=1$ gives $2\ghdist{X}{\Delta_n}=\max\{1-\epsilon(X),\ \diam X-1\}$ for $\#X=n$ --- exactly the first formula of Theorem 2.11.
+\item Explain why the general scale $r>0$ cannot be obtained from the case $r=1$ by ``rescal\-ing $X$'' alone, and carry out the rescaling computation that reduces Theorem 3.8 to the case $r=1$ (use the homothety relation, Proposition 1.16~(5)).
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[optimal simplex approximation -- synthesis]
+Let $X=\set{0,1,2}$, so $\diam X=2$ and $\epsilon(X)=1$. Using Problems \ref{pr:twopoint}--\ref{pr:equalcard}, compute the best approximation of $X$ by a simplex of each size and compare.
+\begin{enumerate}
+\item $n=2$: $\displaystyle\min_{r>0}\ghdist{X}{r\Delta_2}=\tfrac12$ (Problem \ref{pr:partitions}).
+\item $n=3$: $\displaystyle\min_{r>0}\ghdist{X}{r\Delta_3}=\tfrac14$, attained at $r=\tfrac32$ (Problem \ref{pr:equalcard}).
+\item $n\ge4$: $\displaystyle\min_{r>0}\ghdist{X}{r\Delta_n}=\tfrac12$, attained at $r=1$ (Problem \ref{pr:larger}).
+\item Conclude that the simplex of the \emph{same\/} cardinality gives the best approximation of $X$, and explain why $\Delta_3$ cannot approximate $X$ better than $\tfrac14$.
+\end{enumerate}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Answers and hints}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\noindent The hints below are deliberately brief; complete arguments should be supplied by the reader.
+
+\medskip
+\begin{enumerate}[label=\textbf{3.\arabic*},leftmargin=*,itemsep=5pt,topsep=3pt]
+
+\item (a) For compact $X,Y$ the hyperspace $\mathcal K(X\times Y)$ of non-empty compact subsets is compact in the Hausdorff metric (Hausdorff--Blaschke, \cite{BBI}, Chapter 1, \S1.6); every sequence has a convergent subsequence. (b) If $\hdist{R}{R'}\le\rho$, each pair $(x,y),(x',y')\in R$ is approximated within $\rho$ by a pair of $R'$, whence $\abs{\dis R-\dis R'}\le4\rho$; so $\dis$ is continuous and $\dis R=\lim_k\dis R_{n_k}\le\lim_k1/n_k=0$. (c) By Proposition 1.14 a correspondence with zero distortion is the graph of an isometry. (d) $R_n=\bracket{n,n+1}\subset\mathbb R$ (or $R_n=\set{n}$) has $\hdist{R_n}{R_m}=\abs{n-m}$, so no subsequence converges: $\mathbb R$ is not compact and $\mathcal K(\mathbb R)$ is not compact, so step (a) fails.
+
+\item (a) The correspondence $X\times Y$ has distortion $\max\{\diam X,\diam Y\}$. (b) Distortion is computed from unordered pairs, so it is invariant under $R\mapsto R^{-1}$. (c) Theorem 1.17 gives the triangle inequality and symmetry on $\GH$; adding positive definiteness gives a metric on $\M$. (d) $\ghdist{\Delta_1}{\Delta_2}=\tfrac12\cdot\diam\Delta_2=\tfrac12$ by Theorem 2.10, and $2\cdot\tfrac12=1=\max\{0,1\}$, so the bound of (a) is sharp here.
+
+\item (a) Theorem 1.20 (completeness of $\GH$) and Corollary 2.9 (closedness of $\M$). (b) By Corollary 2.9 a GH-limit of compact spaces is totally bounded with compact completion, so the limit is isometric to a compact space; in $\M$ spaces at GH-distance $0$ are identified, so the limit lies in $\M$. (c) A Cauchy sequence in $\M$ is Cauchy in $\GH$, hence converges in $\GH$ to some $X$ which, by (b), lies in $\M$. (d) For $m<n$ use Theorem 3.8 with $\#\Delta_m=m<n$: $2\ghdist{\Delta_m}{\Delta_n}=\max\{1,\ \diam\Delta_m-1\}=\max\{1,0\}=1$, so the distance is $\tfrac12$; hence $\{\Delta_n\}$ is $\tfrac12$-separated and has no convergent subsequence. Thus $\M$ is complete but not compact.
+
+\item (a) $\mathcal F$ is the countable union, over $N\in\mathbb N$, of the countable sets of rational metrics on $N$ labelled points, so $\#\mathcal F=\aleph_0$. (b) $R=\set{(x,s):\abs{xs}\le\varepsilon/2}$ is a correspondence and $\abs{\abs{xx'}-\abs{ss'}}\le\varepsilon$, so $\dis R\le\varepsilon$ and $\ghdist{X}{S}\le\varepsilon/2$. (c) Rounding: if $d\mapsto q$ changes every distance by less than $\beta$, then $\ghdist{S}{(S,q)}\le\beta$ (identity correspondence). To keep the triangle inequality, replace $d\mapsto d+\beta$ (\emph{strict} inequalities, slack $\ge\beta$), then round down with error $<\beta/2$; the total error is $<\tfrac32\beta\to0$. (d) Given $X$ and $\varepsilon$ this produces $(S,q)\in\mathcal F$ with $\ghdist{X}{(S,q)}\le\varepsilon$, so $\mathcal F$ is dense. (e) In $\GH$, the uncountable simplices $\Delta_\kappa$ ($\kappa$ an arbitrary cardinal) form an uncountable family, pairwise $\tfrac12$-separated; none of them is compact (for uncountable $\kappa$), so they are excluded from $\M$.
+
+\item (a) Precompact: $\diam\le1$ and $N_\varepsilon\le\lceil1/\varepsilon\rceil+1$ (a fixed $\varepsilon$-net of $[0,1]$ covers every subset). (b) Not precompact: $\diam\Delta_n=1$ is bounded, but $N_{1/2}(\Delta_n)=n$ is unbounded --- condition~(2) fails. (c) Precompact: $\diam(\lambda S^1)=2\lambda\le2$ and, since $\lambda\le1$, any $\varepsilon$-net of $S^1$ is an $\varepsilon$-net of $\lambda S^1$, so $N_\varepsilon(\lambda S^1)\le N_\varepsilon(S^1)$. (d) Precompact: $\diam\le5$ and $N_\varepsilon\le2$. (e) Precompact: both conditions hold ($\diam\le D$, $N_\varepsilon\le N$). (f) Precompact: same reason as (e). In (b) condition~(2) fails; the other families satisfy both.
+
+\item (a) $\overline{\mathcal C}$ is compact and $\diam$ is continuous (Theorem 2.1), so $D:=\max_{\overline{\mathcal C}}\diam<\infty$. (b) $N_\varepsilon$ is upper semicontinuous (Theorem 2.6) and takes finite values (every space in $\overline{\mathcal C}$ is compact, hence totally bounded, so $N_\varepsilon(X)<\infty$); an upper semicontinuous finite-valued function on a compact space is bounded above, giving $N(\varepsilon)=\max_{\overline{\mathcal C}}N_\varepsilon<\infty$.
+
+\item (a) Every $x$ is within $\delta$ of some $t\in T$, so $(x,t)\in R$; and $t\in T$ is $\delta$-close to itself. (b) For $(x,t),(x',t')\in R$: $|xx'|\le|xt|+|tt'|+|t'x'|\le|tt'|+2\delta$, so $\abs{\abs{xx'}-\abs{tt'}}\le2\delta$ and $\dis R\le2\delta$. (c) The identity bijection is a correspondence; its distortion is $\max_{a,b}\abs{\abs{t_{n_j,a}t_{n_j,b}}-\rho_{ab}}\to0$ by the definition of $\rho_{ab}$. (d) Triangle inequality (Theorem 1.17).
+
+\item (a) The set of correspondences is closed in the compact hyperspace $\mathcal K(X\times Y)$, hence compact, and $\dis$ is continuous, so the minimum is attained. (b) $d_t$ depends on $X$ only through the first coordinate, so $x\mapsto(x,y)$ (for any $(x,y)\in R$) is an isometry $X\to Z_0$; likewise $Z_1\cong Y$; $Z_t$ is continuous (compact) as the image of $R$. (c) $d_s(p,q)-d_t(p,q)=(t-s)(|xx'|-|yy'|)$, so $\dis I_{s,t}=(t-s)\dis R=2(t-s)\ghdist{X}{Y}$ and $\ghdist{Z_s}{Z_t}\le(t-s)\ghdist{X}{Y}$. (d) Then $\gamma$ is $\ghdist{X}{Y}$-Lipschitz, so $L(\gamma)\le\ghdist{X}{Y}$; and $L(\gamma)\ge\ghdist{\gamma(0)}{\gamma(1)}=\ghdist{X}{Y}$, so equality holds and $\gamma$ is shortest.
+
+\item (a) The only correspondence is $\Delta_1\times\Delta_2$, with distortion $\abs{pq}=1$; hence $\ghdist{\Delta_1}{\Delta_2}=\tfrac12$. (b) $d_t((\ast,p),(\ast,q))=t$, so $Z_t$ is a two-point space of distance $t$, i.e.\ isometric to $t\Delta_2$. (c) By Proposition 1.16~(4), $2\ghdist{s\Delta_2}{t\Delta_2}=\abs{t-s}\diam\Delta_2=\abs{t-s}$, so $\ghdist{s\Delta_2}{t\Delta_2}=\tfrac12\abs{t-s}$ and $L(\gamma)=\int_0^1\tfrac12\,dt=\tfrac12=\ghdist{\Delta_1}{\Delta_2}$. (d) For $Y=\set{0,d}$ the correspondence $\Delta_1\times Y$ has distortion $d$, so $\ghdist{\Delta_1}{Y}=\tfrac12 d$, and $Z_t=(td)\Delta_2$ with $L(\gamma)=\tfrac12 d$.
+
+\item (a) Theorem 2.10. (b) $\#X=n=2$ and $\diam X=\epsilon(X)=d$, so $2\ghdist{X}{r\Delta_2}=\max\{r-d,\ d-r\}=\abs{r-d}$. (c) $\#X=2<n$, so $2\ghdist{X}{r\Delta_n}=\max\{r,\ d-r\}$. (d) $\max\{r,d-r\}$ is minimized when $r=d-r$, i.e.\ $r=d/2$, giving $\min=\tfrac14 d$ (convex, piecewise linear in $r$).
+
+\item (a) Setting $r=1$ gives $\ghdist{X}{\Delta_n}=\tfrac12\max\{1,\ D-1\}$, the second formula of Theorem 2.11. (b) The formula $\tfrac12\max\{r,D-r\}$ involves only $D$. (c) $\max\{r,D-r\}$ is a maximum of two affine functions, hence convex, with $\max\{r,D-r\}/2\to+\infty$ as $r\to0^+$ or $r\to\infty$; it is minimized at $r=D/2$ with value $D/4$. (d) $\#\Delta_m=m<\aleph_0$ and $\diam\Delta_m=1$, so $2\ghdist{\Delta_m}{\Delta_\infty}=\max\{1,\ 1-1\}=1$ and $\ghdist{\Delta_m}{\Delta_\infty}=\tfrac12$ for every $m$; thus $\Delta_m$ does not converge to $\Delta_\infty$ (the distance stays $\tfrac12$).
+
+\item (a) $\mathcal D_2(X)$ has three elements: $\set{\set0,\set{1,2}}$, $\set{\set{0,1},\set2}$ (both: $\diam D=1$, $\alpha(D)=1$) and $\set{\set{0,2},\set1}$ ($\diam D=2$, $\alpha(D)=1$). (b) Theorem 3.10 gives $2\ghdist{X}{r\Delta_2}=\inf_D\max\{\diam D,\ r-\alpha(D),\ 2-r\}$; the first two partitions give $\max\{1,r-1,2-r\}$, the third gives $\max\{2,\dots\}\ge2$, so the infimum is $\max\{1,r-1,2-r\}$. (c) This equals $1$ exactly when $r-1\le1$ and $2-r\le1$, i.e.\ $1\le r\le2$; hence $\ghdist{X}{r\Delta_2}=\tfrac12$ for $r\in[1,2]$. (d) The part $\set{0,2}$ has diameter $2$, so the third partition contributes the value $\max\{2,\ r-1,\ 2-r\}$, which is always $\ge\max\{1,\ r-1,\ 2-r\}$ (the same two linear terms, but the larger constant $2>1$); hence it never lowers the infimum.
+
+\item (a) With $\#X=n$ the only partition into $n$ non-empty parts is the partition into singletons, so $\diam D=0$ and $\alpha(D)=\epsilon(X)$; Theorem 3.10 gives $\max\{0,\ r-\epsilon(X),\ D-r\}$. (b) $\max\{r-\epsilon(X),D-r\}$ is minimized where $r-\epsilon(X)=D-r$, i.e.\ $r=\tfrac12(D+\epsilon(X))$, with value $\tfrac12(D-\epsilon(X))$; hence $\min\ghdist{X}{r\Delta_n}=\tfrac14(D-\epsilon(X))$. (c) For $X=\Delta_n$: $D=\epsilon=1$, so the minimum $0$ is attained at $r=1$, and $r\Delta_n\cong\Delta_n$ exactly for $r=1$. (d) Singleton partition.
+
+\item (a),(b) Put $r=1$. (c) Rescaling: since $r\Delta_n=r\cdot\Delta_n$, Proposition 1.16~(5) gives $\ghdist{X}{r\Delta_n}=r\,\ghdist{X'}{\Delta_n}$ with $X'=r^{-1}X$; applying the $r=1$ formula to $X'$ (where $\diam X'=D/r$) yields $\tfrac12\max\{r,D-r\}$. The homothety relation is essential: rescaling changes the target simplex, not just the source.
+
+\item (a) $\min_r\ghdist{X}{r\Delta_2}=\tfrac12$ (Problem \ref{pr:partitions}, attained for $r\in[1,2]$). (b) $\min_r\ghdist{X}{r\Delta_3}=\tfrac14(2-1)=\tfrac14$ at $r=\tfrac32$. (c) $\min_r\ghdist{X}{r\Delta_n}=\tfrac14\cdot2=\tfrac12$ at $r=1$ for $n\ge4$. (d) Thus $\Delta_3$ (the same cardinality as $X$) is optimal. For $n=\#X$ the distance to $r\Delta_n$ is governed by the two statistics $\diam X$ and $\epsilon(X)$ of $X$ (Corollary 3.11), and its minimum is $\tfrac14(\diam X-\epsilon(X))=\tfrac14$. For $n<\#X$ (Theorem 3.10) the formula must use a coarser partition of $X$, and here the best value is $\tfrac12$ (Problem 3.12); for $n>\#X$ (Theorem 3.8) the formula forgets $\epsilon(X)$ entirely and gives $\tfrac14\diam X=\tfrac12$. Hence only the simplex of the same cardinality can exploit both statistics, and $\Delta_3$ cannot do better than $\tfrac14$.
+
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{BBI} D.~Burago, Yu.~Burago, S.~Ivanov, \emph{A Course in Metric Geometry}, AMS, 2001.
+\bibitem{GrigorievIvanovTuzhilin2019} A.~Grigor'ev, A.~Ivanov, A.~Tuzhilin, \emph{Gromov--Hausdorff distance to simplexes}, arXiv:1907.09942.
+\end{thebibliography}
+
+\end{document}

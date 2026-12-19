@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,landscape,margin=13mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[compact]{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{schoolblue}{HTML}{17365D}
+\definecolor{boxblue}{HTML}{EAF2F8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\setlength{\columnsep}{9mm}
+\setlength{\columnseprule}{0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=3.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\titlespacing*{\section}{0pt}{3pt}{2pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dis}{\operatorname{dis}}
+\newcommand{\GH}{d_{\mathrm{GH}}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\eps}{\varepsilon}
+
+\newenvironment{problems}{
+  \begin{enumerate}[label=\textbf{\arabic*.}]
+}{\end{enumerate}}
+
+\newtcolorbox{theorybox}[1]{
+  colback=boxblue,
+  colframe=schoolblue,
+  title=\textbf{#1},
+  fonttitle=\small\bfseries,
+  fontupper=\footnotesize,
+  boxrule=0.5pt,
+  arc=1mm,
+  left=2mm,right=2mm,top=1mm,bottom=1mm,
+  before skip=7pt,after skip=7pt
+}
+
+\newcommand{\sheetheader}[1]{%
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr}
+    \textbf{School on Metric Geometry and GH Distance} & \textbf{Peking University --- 21 October 2026}
+  \end{tabular*}
+  \vspace{2pt}\hrule\vspace{5pt}
+  \begin{center}
+    {\color{schoolblue}\Large\bfseries Problem Sheet: Lectures 1--2}\par
+    \vspace{1pt}
+    {\small Alexey A. Tuzhilin's minicourse \quad | \quad #1}
+  \end{center}
+  \vspace{3pt}
+}
+
+\begin{document}
+\pagestyle{empty}
+
+%\sheetheader{Side 1: Lecture 1}
+
+\small
+\begin{multicols}{2}
+\raggedcolumns
+% \textbf{Lecture 1: MST spectrum, Borsuk problem, and combinatorial invariants.}
+
+\begin{theorybox}{GH distance and partitions}
+For a correspondence $R\subset X\times Y$,
+\[
+ \dis R=\sup\Bigl\{|d_X(x,x')-d_Y(y,y')|\mathrel{:}(x,y),(x',y')\in R\Bigr\},
+ \qquad \GH(X,Y)=\tfrac12\inf_R\dis R.
+\]
+Here $\cD_m(X)=\Bigl\{\{X_i\}_{i=1}^{m}\mathrel{:}
+X=\bigsqcup_{i=1}^{m}X_i,\ X_i\ne\varnothing\Bigr\}$ is the set of
+partitions into exactly $m$ nonempty parts. For
+$D=\{X_i\}_{i=1}^{m}\in\cD_m(X)$, put
+$\alpha(D)=\min_{i\ne j}d(X_i,X_j)$ and
+$\diam D=\max_i\diam X_i$. Then
+\[
+2\GH(\lambda\Delta_m,X)=
+\inf_{D\in\cD_m(X)}
+\max\Bigl\{\diam D,\lambda-\alpha(D),\diam X-\lambda\Bigr\}.
+\]
+\end{theorybox}
+
+
+
+\begin{problems}
+\item Let $X$ have three points with distances $0<a\le b\le c\le a+b$. Compute $\GH(\lambda\Delta_2,X)$ for every $\lambda>0$, and draw its graph as a function of $\lambda$.
+
+% https://arxiv.org/pdf/2412.18949
+\item For a metric space~$X$, a cardinal number $n\le \# X$ and real $\lambda$ such that $\lambda\ge 2\diam X$, prove the equality $$2\GH(\lambda\Delta_n, X) = \begin{cases}
+    \inf\limits_{D\in\mathcal{D}_n(X)}\bigl(\lambda-\alpha(D)\bigr) = \lambda - \sup\limits_{D\in\mathcal{D}_n} \alpha(D), \quad &\text{for } n\ge 2,\\ \diam X &\text{for } n = 1.
+\end{cases}$$
+
+\item Let $X=A\sqcup B$ satisfy $\diam A\le p$, $\diam B\le p$, and
+$d(A,B)=q>p$. Compute $\GH(\lambda\Delta_2,X)$ in terms of
+$p,\,q,\,\diam X$, provided that the displayed partition is optimal. Give a
+simple condition guaranteeing its optimality, and identify all values of
+$\lambda$ at which the active term in the partition formula changes.
+
+% https://arxiv.org/pdf/2412.18949
+\item Prove that if two metrics spaces are \emph{indistinguishable}, i.\,e., Gromov--Hausdorff distances from them to each simplex are the same, then they have equal diameters.
+
+% https://arxiv.org/pdf/2412.18949
+\item For a finite metric space $X$, determine the smallest threshold $\lambda_0$ such that
+\[
+ 2\GH(\lambda\Delta_{k+1},X)=\lambda-\sigma_k(X)
+\]
+holds for every $\lambda\ge\lambda_0$. Express the answer using the partition formula, and compare it with the sufficient bound $2\diam X$.
+
+
+\end{problems}
+
+
+
+\columnbreak
+
+\begin{theorybox}{MST and MST spectrum}
+If $\#X=n$, arrange the edge lengths of an MST in nonincreasing order:
+$\sigma(X)=(\sigma_1,\ldots,\sigma_{n-1})$. The lecture gives
+\[
+ \sigma_k(X)=\max_{D\in\cD_{k+1}(X)}\alpha(D).
+\]
+Deleting the $k$ longest MST edges produces a maximizing partition.
+
+Here $\cD_m(X)=\Bigl\{\{X_i\}_{i=1}^{m}\mathrel{:}
+X=\bigsqcup_{i=1}^{m}X_i,\ X_i\ne\varnothing\Bigr\}$ is the set of
+partitions into exactly $m$ nonempty parts. For
+$D=\{X_i\}_{i=1}^{m}\in\cD_m(X)$, put
+$\alpha(D)=\min_{i\ne j}d(X_i,X_j)$ and
+$\diam D=\max_i\diam X_i$.
+\end{theorybox}
+
+\begin{problems}
+\setcounter{enumi}{0}
+% https://arxiv.org/pdf/2012.00756
+% Problem 4.4
+\item Let $M$ be a finite metric space. Partition $M$ into nonempty subsets $M_1$ and~$M_2$, and let $v_i \in M_i$ were
+chosen in such a way that $|v_1v_2| = |M_1M_2|$. Prove that there exists a minimum spanning tree $T \in \text{MST}(M)$ such
+that $v_1v_2$ is an edge of~$T$.
+
+\item Given \(n\) distinct points in the plane. It is allowed to partition them into two non-empty groups and compute the minimum distance between two points belonging to different groups. What is the largest possible number of distinct values that can be obtained in this way?
+
+\item Let $X$ be a finite ultrametric space with distinct nonzero distances
+$0<r_1<\cdots<r_s$. Put $N_0=\#X$, and let $N_j$ be the number of classes of
+the relation $x\sim_jy\iff d(x,y)\le r_j$. Prove that $r_j$ occurs in the MST
+spectrum with multiplicity $N_{j-1}-N_j$. Hence determine the least number of
+parts of diameter strictly smaller than $\diam X$.
+
+\item Construct, for each $n\ge3$, an $n$-point metric space satisfying $\sigma_1(X)<\diam X$. How large can the ratio $\diam X/\sigma_1(X)$ be? Prove the optimal bound.
+
+\item For $r\ge0$, let $G_r$ be the graph on a finite metric space $X$ whose
+edges join pairs at distance at most $r$. Prove that the number of components
+of $G_r$ determines the multiplicity of every value in the MST spectrum.
+Use this description to recover the whole spectrum without constructing an MST.
+\end{problems}
+
+\end{multicols}
+
+\newpage
+
+\small
+\begin{multicols}{2}
+\raggedcolumns
+% {\normalsize\bfseries Lecture 2: Ultrametrization and its applications.}\par\smallskip
+
+
+\begin{theorybox}{Borsuk partitions and graph metrics}
+A Borsuk partition has all part-diameters strictly smaller than $\diam X$. For $0<a<b\le2a$, encode a graph $G$ by the metric
+\[
+ d_G(u,v)=\begin{cases}b,&uv\in E(G),\\a,&uv\notin E(G),\ u\ne v.
+ \end{cases}
+\]
+Then partitions into sets of diameter $<b$ are precisely proper colourings of $G$.
+\end{theorybox}
+
+\begin{problems}
+\setcounter{enumi}{0}
+\item Let $G=C_{2r+1}$ (a cycle with $2r+1$ vertices) and let $X_G$ be its $(a,b)$-metric space. Compute
+\[
+ \min\bigl\{m:2\GH(a\Delta_m,X_G)<b\bigr\}
+\]
+and exhibit an optimal partition. Repeat for complete multipartite graphs.
+
+\item Fix $0<\theta<1$. Derive from the simplex--partition formula a useful necessary and sufficient condition for a partition
+$X=X_1\sqcup\cdots\sqcup X_m$ with
+$\diam X_i\le\theta\diam X$. Determine a range of $\lambda$ for which the criterion has the cleanest form.
+
+\item Let $X_G$ be the $(a,b)$-metric space of a graph $G$. Prove that the
+least number of parts of diameter $<b$ equals $\chi(G)$. Reformulate this
+identity entirely in terms of distances from $X_G$ to simplexes.
+
+\item Apply the graph-metric construction to the $d$-dimensional cube graph
+$Q_d$, whose vertex set is $\{0,1\}^d$ and whose edges join binary vectors
+that differ in exactly one coordinate. Find the least number of Borsuk parts
+of $X_{Q_d}$, exhibit an optimal partition, and determine the corresponding
+GH inequality against a simplex.
+
+\item Let $G$ and $H$ be graphs on the same vertex set which differ by one
+edge. Compare the least numbers of Borsuk parts of $X_G$ and $X_H$.
+Construct examples showing that both equality and a strict increase can occur,
+and translate the comparison into GH-distance statements.
+
+% \item Assume the Assouad--Deza cut representation of a finite $\ell_1$-metric. Explain how the minimum rectangular $\ell_1$-embedding dimension becomes a minimization of chromatic numbers of graphs arising from cut decompositions, and then rewrite those chromatic numbers as GH-distance tests against simplexes.
+\end{problems}
+
+% \begin{theorybox}{Useful strategy}
+% In calculations with $\lambda\Delta_m$, first choose a candidate partition $D$, then compare the three competing quantities
+% $\diam D$, $\lambda-\alpha(D)$, and $\diam X-\lambda$.
+% The active term may change as $\lambda$ varies.
+% \end{theorybox}
+
+\columnbreak
+
+\begin{theorybox}{MST and MST spectrum}
+If $\#X=n$, arrange the edge lengths of an MST in nonincreasing order:
+$\sigma(X)=(\sigma_1,\ldots,\sigma_{n-1})$. The lecture gives
+\[
+ \sigma_k(X)=\max_{D\in\cD_{k+1}(X)}\alpha(D).
+\]
+Deleting the $k$ longest MST edges produces a maximizing partition.
+
+Here $\cD_m(X)=\Bigl\{\{X_i\}_{i=1}^{m}\mathrel{:}
+X=\bigsqcup_{i=1}^{m}X_i,\ X_i\ne\varnothing\Bigr\}$ is the set of
+partitions into exactly $m$ nonempty parts. For
+$D=\{X_i\}_{i=1}^{m}\in\cD_m(X)$, put
+$\alpha(D)=\min_{i\ne j}d(X_i,X_j)$ and
+$\diam D=\max_i\diam X_i$.
+\end{theorybox}
+
+\begin{theorybox}{Ultrametrization}
+For a chain $L=(x_0,\ldots,x_N)$ let
+$|L|_u=\max_i d(x_{i-1},x_i)$ and define
+\[
+ d_u(x,y)=\inf_{L:x\leadsto y}|L|_u.
+\]
+After identifying pairs at $d_u$-distance zero, one obtains the ultrametric space $\cU(X)$.
+\end{theorybox}
+
+\begin{problems}
+\setcounter{enumi}{0}
+\item Show that~$d_u$ is \emph{the largest subdominant ultrametric}, i.\,e., it is the largest ultrametric that is less than or equal to the initial metric~$d$.
+
+\item Give an example of a metric space~$X$ that is not path-connected, for which~$\cU(X) = \Delta_1$.
+
+\item Prove that a closure of the class of all path-connected metric spaces with respect to GH-convergence is the class of all metric spaces, which are sent to~$\Delta_1$ by ultrametrization.
+% \item Let $X=\{p,q,r,s\}$ have distances
+% \[
+%  d(p,q)=1,\ d(q,r)=2,\ d(r,s)=3,\ d(p,r)=3,
+%  \ d(q,s)=4,\ d(p,s)=5.
+% \]
+% Compute an MST and the table of $d_u$. At each nonzero $d_u$-value $r$, list
+% the classes of $x\sim_r y\iff d_u(x,y)\le r$. Which distances are shortened?
+
+\item Prove that for every finite $X$, every nonzero distance of $\cU(X)$ is an MST edge length. Determine precisely which MST edge lengths actually occur as distances in~$\cU(X)$.
+
+\item For each $n\ge3$, construct an $n$-point metric space for which $\diam\cU(X)/\diam X$ is as small as possible. Determine the infimum of this ratio when $n$ is fixed.
+\end{problems}
+
+\end{multicols}
+
+\newpage
+%\sheetheader{Side 2: Lecture 2}
+
+\small
+\begin{multicols}{2}
+\raggedcolumns
+
+\begin{theorybox}{Lower bound on $d_{GH}$ via ultrametrization}
+For a chain $L=(x_0,\ldots,x_N)$ let
+$|L|_u=\max_i d(x_{i-1},x_i)$ and define
+\[
+ d_u(x,y)=\inf_{L:x\leadsto y}|L|_u.
+\]
+After identifying pairs at $d_u$-distance zero, one obtains the ultrametric space $\cU(X)$.
+
+Ultrametrization is nonexpanding:
+\[
+ \GH\bigl(\cU(X),\cU(Y)\bigr)\le\GH(X,Y).
+\]
+Thus any computable difference between the ultrametric quotients gives a lower bound for the original GH distance.
+\end{theorybox}
+
+\begin{problems}
+\setcounter{enumi}{0}
+% \item Let $X\subset S^n$ be a finite $\eps$-net. Use ultrametrization to obtain lower bounds for $\GH(X,S^n)$. Construct nets showing that a bound based only on $\diam\cU(X)$ need not detect the diameter of the sphere.
+
+\item Let $X$ and $Y$ be finite metric spaces whose ultrametrizations are
+simplexes $a\Delta_m$ and $b\Delta_n$. Compute
+$\GH\bigl(\cU(X),\cU(Y)\bigr)$ and hence obtain an explicit lower bound for
+$\GH(X,Y)$. Determine when this lower bound is sharp for $X$ and $Y$
+themselves simplexes.
+
+\item Construct finite metric spaces $X_N,Y_N$ such that
+$\GH(\cU(X_N),\cU(Y_N))=0$ but $\GH(X_N,Y_N)$ is bounded below by a positive
+constant independent of $N$. Explain precisely which geometric information
+ultrametrization loses in your example.
+
+\item Characterize equality in
+\[
+ \GH\bigl(\cU(X),\cU(Y)\bigr)\le\GH(X,Y)
+\]
+for pairs of finite simplexes and for pairs of finite ultrametric spaces. Give an example where the inequality is strict.
+
+\item Show that a map\footnote{Here, $\mathbb{R}\times_{\ell_1} X$ is the Cartesian product equipped with the Manhattan distance.} $X\mapsto \mathbb{R}\times_{\ell_1} X$ is isometric for ultrametric spaces~$X$.
+
+\item Denote by \(\mathbb{R}^n_\infty\) the space \(\mathbb{R}^n\) endowed with \(\ell_\infty\)-norm. Let \(\mathbb{Z}^n_\infty\) be the integer lattice in \(\mathbb{R}^n_\infty\). Prove that~\(d_H(\mathbb{R}_\infty^n, \mathbb{Z}_\infty^n) = d_{GH}(\mathbb{R}_\infty^n, \mathbb{Z}_\infty^n)\).
+
+\end{problems}
+
+\columnbreak
+
+\begin{theorybox}{Chebyshev radius and Jung constant}
+For a bounded nonempty set $A\subset Z$, define its Chebyshev radius in $Z$ by
+\[
+ \operatorname{rad}_Z(A)=\inf_{z\in Z}\sup_{a\in A}d(z,a),
+ \qquad
+ J(Z)=\sup_{\diam A>0}\frac{\operatorname{rad}_Z(A)}{\diam A}.
+\]
+Always $\tfrac12\le J(Z)\le1$. For normed spaces,
+\[
+ J(\mathbb R^n)=\sqrt{\frac{n}{2(n+1)}},
+ \qquad J(\ell_\infty^n)=\frac12.
+\]
+Thus every bounded $A\subset Z$ lies in a ball of radius
+$J(Z)\diam A$, and
+$|\operatorname{rad}_Z(A)-\operatorname{rad}_Z(B)|\le d_H^Z(A,B)$.
+\end{theorybox}
+
+\begin{problems}
+\setcounter{enumi}{0}
+\item Prove the universal estimates $\tfrac12\le J(Z)\le1$ for every metric
+space containing at least two points. Show that the Jung constant is unchanged
+under rescaling and isometry. Determine when either universal bound is attained.
+
+\item Compute $J(\mathbb R)$ and prove directly that
+$J(\ell_\infty^n)=\tfrac12$. More generally, prove that for the
+$\ell_\infty$ product metric,
+\[
+ J(X\times_{\infty}Y)=\max\{J(X),J(Y)\}.
+\]
+
+\item Let $v_0,\ldots,v_n$ be the vertices of a regular Euclidean
+$n$-simplex of side length $1$. Compute the radius of its smallest enclosing
+ball. Use this example for the lower bound in Jung's theorem
+$J(\mathbb R^n)=\sqrt{n/(2n+2)}$, and prove the matching upper bound.
+
+\item Compare the ambient and intrinsic choices of centres. Compute the Jung
+constant of the equilateral finite metric space $\lambda\Delta_m$ when centres
+must lie in the space itself, and compare it with the Chebyshev radius of a
+regular simplex embedded in $\mathbb R^{m-1}$. Explain the discrepancy.
+
+\item If $d_H^Z(A,B)\le\varepsilon$, prove
+$|\diam A-\diam B|\le2\varepsilon$ and
+$|\operatorname{rad}_Z(A)-\operatorname{rad}_Z(B)|\le\varepsilon$.
+Apply this to a finite $\varepsilon$-net in a compact set, and determine
+which constants are sharp.
+\end{problems}
+
+% \begin{theorybox}{Limits of the method}
+% Ultrametrization records the scale at which points become connected by chains; it forgets path geometry and ordinary connected topology. Strong lower bounds for connected spaces may therefore require persistence, filling, or other topological information.
+% \end{theorybox}
+
+\end{multicols}
+
+\end{document}

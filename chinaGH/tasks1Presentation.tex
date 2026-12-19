@@ -1,0 +1,437 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+
+\definecolor{schoolblue}{HTML}{17365D}
+\definecolor{boxblue}{HTML}{EAF2F8}
+\definecolor{accentblue}{HTML}{2F75B5}
+
+\usetheme{default}
+\usecolortheme{default}
+\setbeamercolor{structure}{fg=schoolblue}
+\setbeamercolor{frametitle}{fg=white,bg=schoolblue}
+\setbeamercolor{title}{fg=schoolblue}
+\setbeamercolor{block title}{fg=white,bg=schoolblue}
+\setbeamercolor{block body}{fg=black,bg=boxblue}
+\setbeamercolor{itemize item}{fg=accentblue}
+\setbeamercolor{enumerate item}{fg=accentblue}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.78\paperwidth,ht=2.5ex,dp=1ex,leftskip=1em]{author
+      in head/foot}%
+      Ivanov Lectures 1--2: Seminar Problems
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.5ex,dp=1ex,rightskip=1em
+      plus1fil]{date in head/foot}%
+      \insertframenumber/\inserttotalframenumber
+  \end{beamercolorbox}}%
+}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{enumerate item}{(\alph{enumi})}
+\setbeamertemplate{enumerate subitem}{(\alph{enumii})}
+
+\newcommand{\diam}{\mathop{\mathrm{diam}}}
+\newcommand{\distortion}{\mathop{\mathrm{dist}}}
+\newcommand{\dens}{\mathop{\mathrm{dens}}}
+\newcommand{\GH}{d_{\mathrm{GH}}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\problemnumber}[1]{\textcolor{white}{\bfseries Problems #1}}
+
+\title{Seminar Problems for Lectures 1--2}
+\subtitle{Hausdorff and Gromov--Hausdorff Distances}
+\author{Alexander O. Ivanov's minicourse}
+\institute{School on Metric Geometry and GH Distance\\Peking University}
+\date{19 October 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Lecture 1}
+  \centering
+  \vfill
+  {\LARGE\color{schoolblue}\bfseries Hausdorff and Gromov--Hausdorff Distances}
+  \vfill
+\end{frame}
+
+\begin{frame}{Task 1.1: Classifying Distances}
+  \vfill
+  \begin{block}{Problem 1.1}
+    On $\mathbb R$, classify each function as precisely as possible: a distance,
+    generalized pseudometric, generalized metric, or metric:
+    \[
+      |x-y|,\qquad |x^2-y^2|,\qquad |x-y|^2,\qquad
+      \frac{|x-y|}{1+|x-y|}.
+    \]
+    For every failed property, give an explicit counterexample.
+  \end{block}
+  \vfill
+\end{frame}
+
+\begin{frame}{Task 1.1: Solution}
+  \begin{block}{Solution}
+    $|x-y|$ and $|x-y|/(1+|x-y|)$ are metrics. The function
+    $|x^2-y^2|$ is a generalized pseudometric but not a generalized
+    metric, since $d(1,-1)=0$. The square $|x-y|^2$ fails the
+    triangle inequality, for example at $0,1,2$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Task 1.2: Hausdorff Distance}
+  \vfill
+  \begin{block}{Problem 1.2}
+    Compute $d_H(A,B)$ and identify points realizing the directed suprema:
+    \begin{enumerate}
+      \item $A=[0,1]\cup[2,3]$ and $B=[0,3]\subset\mathbb R$;
+      \item $A$ is the closed unit disk and $B$ is its boundary circle;
+      \item
+        \[
+          A=\left\{0,\frac32,5\right\},\qquad
+          B=\left\{\frac12,2,3,\frac{11}{2}\right\}\subset\mathbb R.
+        \]
+    \end{enumerate}
+  \end{block}
+  \vfill
+\end{frame}
+
+\begin{frame}{Task 1.2: Solution}
+  \begin{block}{Solution}
+    \begin{enumerate}
+      \item $d_H(A,B)=1/2$, attained at $3/2$ in the missing gap.
+      \item $d_H(A,B)=1$, attained at the centre of the disk.
+      \item $d_H(A,B)=3/2$, with the directed supremum from $B$ attained at $3$.
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Task 1.3: Distortion and Composition}
+  \vfill
+  \begin{block}{Problem 1.3}
+    Let $X=\{0,1\}$ and $Y=\{0,2\}$ with the induced Euclidean metrics.
+    Compute the distortion of
+    \[
+      R=\{(0,0),(1,2)\}.
+    \]
+    Then construct two relations for which
+    \[
+      \distortion(\tau\circ\sigma)
+      <\distortion\sigma+\distortion\tau.
+    \]
+  \end{block}
+  \vfill
+\end{frame}
+
+\begin{frame}{Task 1.3: Solution}
+  \begin{block}{Solution}
+    For $R=\{(0,0),(1,2)\}$, the paired distances are $0$ and $1$
+    versus $0$ and $2$, hence $\distortion R=1$. Strict subadditivity
+    follows by composing relations whose individual distortions are
+    positive while the composite collapses some pairs; for example,
+    take three copies of $\{0,1\}$ and relations
+    $\sigma=\{(0,0),(1,0),(1,1)\}$ and $\tau=\{(0,0),(1,0),(1,1)\}$.
+    Then $\distortion\sigma=\distortion\tau=1$ while
+    $\distortion(\tau\circ\sigma)=1<2$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Task 1.4: Two-Point Spaces}
+  \vfill
+  \begin{block}{Problem 1.4}
+    Let $X_a$ and $X_b$ be two-point spaces whose nonzero distances are
+    $a,b>0$.
+    \begin{enumerate}
+      \item Compute $\GH(X_a,X_b)$.
+      \item Exhibit an optimal correspondence.
+      \item Use the answer to identify all equality cases among the elementary
+        diameter bounds for this family.
+    \end{enumerate}
+  \end{block}
+  \vfill
+\end{frame}
+
+\begin{frame}{Task 1.4: Solution}
+  \begin{block}{Solution}
+    The bijection $R=\{(0,0),(a,b)\}$ has distortion $|a-b|$, hence
+    \[
+      \GH(X_a,X_b)=\frac{|a-b|}{2}.
+    \]
+    Thus the diameter lower bound is always sharp; the elementary
+    upper bound is not attained for $a,b>0$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Task 1.5: Zero and Infinite GH Distance}
+  \vfill
+  \begin{block}{Problem 1.5}
+    Prove that:
+    \begin{enumerate}
+      \item if $X$ is bounded and $Y$ is unbounded, then
+        \[
+          \GH(X,Y)=\infty;
+        \]
+      \item
+        \[
+          \GH(\mathbb R,\mathbb Q)=0.
+        \]
+    \end{enumerate}
+  \end{block}
+  \vfill
+\end{frame}
+
+\begin{frame}{Task 1.5: Solution}
+  \begin{block}{Solution}
+    \begin{enumerate}
+      \item A finite-distortion correspondence would force the
+        diameters to differ by a finite amount, impossible when $X$
+        is bounded and $Y$ is unbounded.
+      \item Since $\mathbb Q$ is dense in $\mathbb R$, the relation
+        $R_\eps=\{(x,q):|x-q|<\eps\}$ has distortion at most $2\eps$.
+        Hence $\GH(\mathbb R,\mathbb Q)=0$.
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Task 1.6: Three-Point Spaces}
+  \vfill
+  \begin{block}{Problem 1.6}
+    Let $X,Y$ be three-point metric spaces. Write their side lengths in
+    nondecreasing order as
+    \[
+      \rho_1\le \rho_2\le \rho_3,
+      \qquad
+      \nu_1\le \nu_2\le \nu_3.
+    \]
+    \begin{enumerate}
+      \item List and count all irreducible correspondences between them.
+        Separate the bijections from the non-bijective block type, and justify
+        that no other type occurs.
+      \item Prove that
+        \[
+          2\GH(X,Y)=\max_{1\le i\le3}|\rho_i-\nu_i|.
+        \]
+    \end{enumerate}
+  \end{block}
+  \vfill
+\end{frame}
+
+\begin{frame}{Task 1.6: Solution}
+  \begin{block}{Solution}
+    Every irreducible correspondence between three-point spaces is
+    either a bijection (there are $3!=6$) or has one singleton block
+    on one side and a two-point block on the other. Matching side
+    lengths in increasing order minimizes the maximum absolute error, so
+    \[
+      2\GH(X,Y)=\max_i|\rho_i-\nu_i|.
+    \]
+    For $(1,2,3)$ and $(1,9,10)$, $2\GH=7$ and $\GH=7/2$; the
+    order-preserving side-length matching gives an optimal correspondence.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Task 1.6: Three-Point Example}
+  \vfill
+  \begin{block}{Problem 1.6 Example}
+    Apply
+    \[
+      2\GH(X,Y)=\max_{1\le i\le3}|\rho_i-\nu_i|
+    \]
+    to
+    \[
+      (\rho_1,\rho_2,\rho_3)=(1,2,3),
+      \qquad
+      (\nu_1,\nu_2,\nu_3)=(1,9,10),
+    \]
+    and display an optimal correspondence.
+  \end{block}
+  \vfill
+\end{frame}
+
+\begin{frame}{Lecture 2}
+  \centering
+  \vfill
+  {\LARGE\color{schoolblue}\bfseries Properties of the
+  Gromov--Hausdorff Distance}
+  \vfill
+\end{frame}
+
+\begin{frame}{Task 2.1: Covering Numbers}
+  \vfill
+  \begin{block}{Problem 2.1}
+    Compute $N_\eps(X)$ for:
+    \begin{enumerate}
+      \item $X=[0,1]$;
+      \item the $n$-point simplex $\Delta_n$;
+      \item the Euclidean unit circle.
+    \end{enumerate}
+    State carefully what happens at the critical radii.
+  \end{block}
+  \vfill
+\end{frame}
+
+\begin{frame}{Task 2.1: Solution}
+  \begin{block}{Solution}
+    For closed $\eps$-balls,
+    \[
+      N_\eps([0,1])=\max\left\{1,\left\lceil\frac1{2\eps}\right\rceil\right\},\qquad
+      N_\eps(\Delta_n)=
+      \begin{cases}n,&0<\eps<1,\\1,&\eps\ge1.
+      \end{cases}
+    \]
+    For the Euclidean unit circle,
+    \[
+      N_\eps(S^1)=\min\left\{m\ge1:2\sin\frac{\pi}{2m}\le\eps\right\}.
+    \]
+  \end{block}
+\end{frame}
+
+\begin{frame}{Task 2.2: Scaling Rules}
+  \vfill
+  \begin{block}{Problem 2.2}
+    Prove the scaling rules
+    \[
+      \dens(\lambda X)=\dens(X),
+      \qquad
+      N_\eps(\lambda X)=N_{\eps/\lambda}(X).
+    \]
+    Apply them to $\lambda\Delta_n$ and the circle of radius $\lambda$, and
+    compute
+    \[
+      \lim_{\eps\to0+}\eps N_\eps(\lambda S^1).
+    \]
+  \end{block}
+  \vfill
+\end{frame}
+
+\begin{frame}{Task 2.2: Solution}
+  \begin{block}{Solution}
+    Scaling preserves dense subsets and carries $\eps/\lambda$-nets
+    to $\eps$-nets. Therefore
+    \[
+      \dens(\lambda X)=\dens(X),\qquad N_\eps(\lambda X)=N_{\eps/\lambda}(X).
+    \]
+    Consequently, $\lim_{\eps\to0+}\eps N_\eps(\lambda S^1)=\pi\lambda$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Task 2.3: Distance to a Point}
+  \vfill
+  \begin{block}{Problem 2.3}
+    Compute $\GH(X,\Delta_1)$ when:
+    \begin{enumerate}
+      \item $X=[0,1]$;
+      \item $X=\Delta_n$;
+      \item $X$ is a Euclidean circle or sphere of radius $R$.
+    \end{enumerate}
+    Explain why an isometric embedding
+    $\Delta_1\hookrightarrow\Delta_n$ does not imply zero GH distance.
+  \end{block}
+  \vfill
+\end{frame}
+
+\begin{frame}{Task 2.3: Solution}
+  \begin{block}{Solution}
+    In general,
+    \[
+      \GH(X,\Delta_1)=\frac12\diam(X).
+    \]
+    Thus the values are $1/2$ for $[0,1]$, $1/2$ for $\Delta_n$
+    ($n\ge2$), and $R$ for a Euclidean circle or sphere of radius
+    $R$. An isometric embedding only identifies a subspace; GH
+    distance compares the entire spaces.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Task 2.4: Semicontinuity and Completion}
+  \vfill
+  \begin{block}{Problem 2.4}
+    \begin{enumerate}
+      \item Give a sequence $X_n\to\Delta_1$ such that the finite numbers
+        $\dens(X_n)$ are unbounded.
+      \item Explain why the constant sequence $[0,1]$ also converges to the
+        noncomplete space $(0,1)$.
+    \end{enumerate}
+  \end{block}
+  \vfill
+\end{frame}
+
+\begin{frame}{Task 2.4: Solution}
+  \begin{block}{Solution}
+    Take $X_n=(1/n)\Delta_n$. Then $\dens(X_n)=n$ while
+    \[
+      \GH(X_n,\Delta_1)=\frac1{2n}\longrightarrow0.
+    \]
+    Also $\GH([0,1],(0,1))=0$ because $(0,1)$ is dense in its
+    completion $[0,1]$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Task 2.5: Punctured Spheres}
+  \vfill
+  \begin{block}{Problem 2.5}
+    \begin{enumerate}
+      \item Let $X_n$ be the Euclidean sphere $S^2$ with a ball of radius
+        $1/n$ removed, equipped with the corresponding intrinsic
+        metric. Show that
+        \[
+          \lim_{n\to\infty}\GH(X_n,S^2)=0.
+        \]
+      \item Show that the analogous statement for the one-dimensional sphere
+        $S^1$ is false.
+    \end{enumerate}
+  \end{block}
+  \vfill
+\end{frame}
+
+\begin{frame}{Task 2.5: Solution}
+  \begin{block}{Solution}
+    For the punctured $S^2$, the removed cap has diameter tending to
+    zero. The natural correspondence with $S^2$ therefore has
+    distortion tending to zero, so $\GH(X_n,S^2)\to0$. For $S^1$,
+    removing an arc produces an interval with its intrinsic metric;
+    the lost shortcut prevents convergence to the circle.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Task 2.6: GH Convergence Is Label-Free}
+  \vfill
+  \begin{block}{Problem 2.6}
+    Let $X=\mathbb Z$ with $d(x,y)=|x-y|$. For each $k\ge2$, let $\pi_k$ be the
+    transposition of $0$ and $k$, and put
+    \[
+      d_k(x,y)=|\pi_k(x)-\pi_k(y)|.
+    \]
+    \begin{enumerate}
+      \item Verify that each $d_k$ is a metric and that $(X,d_k)$ is isometric
+        to $(X,d)$; hence $X_k\to X_\infty$ in $\GH$.
+      \item Compute $d_k(0,1)$ and conclude that $d_k$ does not converge to $d$
+        even pointwise. Explain the meaning of this phenomenon.
+    \end{enumerate}
+  \end{block}
+  \vfill
+\end{frame}
+
+\begin{frame}{Task 2.6: Solution}
+  \begin{block}{Solution}
+    Each $d_k$ is the pullback of $d$ by $\pi_k$, hence $(\mathbb
+    Z,d_k)\cong(\mathbb Z,d)$ and their GH distance is zero. However,
+    \[
+      d_k(0,1)=|k-1|,
+    \]
+    so $d_k$ does not converge pointwise to $d$. GH convergence is
+    independent of point labels.
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \centering
+  \vfill
+  {\Huge\color{schoolblue}\bfseries Discussion}
+  \vfill
+\end{frame}
+
+\end{document}
